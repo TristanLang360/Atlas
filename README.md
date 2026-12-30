@@ -30,7 +30,7 @@ Try this first with your agent.
 
 > Use roadmap_projects, then roadmap_start with project demo and limit 1. Read GUIDE-1 with roadmap_query. Explain what GUIDE-2 is waiting for. Leave all records unchanged.
 
-The client should discover 20 tools. Supply project explicitly unless the client's working directory is inside the corresponding registered project. The server attributes work to the session ID the client passes to its child processes: CODEX_THREAD_ID from Codex, otherwise CLAUDE_CODE_SESSION_ID from Claude Code. Clients with neither can supply a real thread_id for claimed attribution on ordinary writes. Only a distinct reviewer with inherited identity and evidence can close a task. Never manufacture an identity to bypass review. A resumed Claude Code session may start its MCP servers with a new session ID. Atlas then sees a different session, so do not let a resumed session review work it did earlier.
+The client should discover 20 tools. Supply project explicitly unless the client's working directory is inside the corresponding registered project. The server attributes work to the session ID the client passes to its child processes: CODEX_THREAD_ID from Codex, otherwise CLAUDE_CODE_SESSION_ID from Claude Code. Clients with neither can supply a real thread_id for claimed attribution on ordinary writes. Only a distinct reviewer with inherited identity and evidence can close a task. Never manufacture an identity to bypass review. For Claude Code MCP writes, pass the current shell’s CLAUDE_CODE_SESSION_ID as thread_id. Atlas compares the supplied value with the inherited MCP ID and rejects missing or different values. [Claude Code can launch MCP with a different ID on implicit resume](https://code.claude.com/docs/en/env-vars). If they differ, restart with an explicit `claude --resume <session-id>` and reconnect. The shell value is supplied by the client and cannot authenticate a human or detect a deliberately false report. Always use a separate reviewer.
 
 ## Use your own project
 
@@ -56,9 +56,9 @@ Only run on a trusted single-user device. Keep the server on loopback. Never exp
 
 ## Backups
 
-While the board is running, Atlas saves the registry and every task journal once a day to `backups/` inside the data directory. It uses SQLite's online backup, so agents can keep working, and keeps the newest 14. Save one at any time with `python3 -B atlas.py --backup`. Agents using MCP without the board running do not trigger backups. The copies are on the same disk, so include the data directory in Time Machine or another backup as well.
+While the board is running, Atlas saves the registry and every task journal once a day to `backups/` inside the data directory. It uses SQLite's online backup, so agents can keep working, and keeps the newest 14 complete snapshots. A failed journal copy is recorded in the failed list in atlas-backup-v1.json. Partial snapshots rotate separately (up to 14) and the hourly check retries that day. Atlas leaves folders without its manifest alone. Save one at any time with `python3 -B atlas.py --backup`. Agents using MCP without the board running do not trigger backups. The copies are on the same disk, so include the data directory in Time Machine or another backup as well.
 
-To restore, stop the board and every agent client. Move the current `projects.sqlite` and `projects/` aside, along with any `-wal` and `-shm` files, then copy both from the chosen backup folder into the data directory.
+To restore, choose a snapshot with an empty failed list and confirm the expected files are present. Stop the board and every agent client. Move the current `projects.sqlite` and `projects/` aside, along with any `-wal` and `-shm` files, then copy both from the chosen backup folder into the data directory.
 
 ## Verify or rebuild
 

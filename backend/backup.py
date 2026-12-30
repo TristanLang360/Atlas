@@ -1,6 +1,7 @@
 """Dated copies of the registry and every project journal, taken while Atlas is in use."""
 from contextlib import closing
 from datetime import datetime
+import json
 import re
 import shutil
 import sqlite3
@@ -11,15 +12,40 @@ import projects
 
 KEEP = 14
 STAMP = "%Y-%m-%d_%H%M%S"
-_NAME = re.compile(r"\d{4}-\d{2}-\d{2}_\d{6}")
+_NAME = re.compile(r"\d{4}-\d{2}-\d{2}_\d{6}(?:_\d{6})?")
+_MANIFEST = "atlas-backup-v1.json"
 
 
-def _existing(root):
-    """Finished backups, oldest first. Anything else in the folder belongs to the user."""
+def _existing(root, *, complete=True):
+    """Only Atlas snapshots with a valid final manifest enter rotation."""
     if not root.is_dir():
         return []
-    return sorted((p for p in root.iterdir() if _NAME.fullmatch(p.name) and p.is_dir()),
-                  key=lambda p: p.name)
+    found = []
+    for path in root.iterdir():
+        if not _NAME.fullmatch(path.name):
+            continue
+        try:
+            marker = projects._storage("backups", path.name, _MANIFEST)
+            data = json.loads(marker.read_text(encoding="utf-8"))
+            if (isinstance(data, dict) and data.get("atlas_backup") == path.name
+                    and isinstance(data.get("saved"), list) and data["saved"]
+                    and isinstance(data.get("failed"), list)
+                    and (not data["failed"]) == complete):
+                found.append(path)
+        except (OSError, ValueError):
+            continue
+    return sorted(found)
+
+
+def _publish(partial, path):
+    # Windows indexers may briefly hold a handle after SQLite closes.
+    for delay in (0.025, 0.05, 0.1, 0.2, 0.4, None):
+        try:
+            return partial.rename(path)
+        except PermissionError:
+            if delay is None or path.exists():
+                raise
+            time.sleep(delay)
 
 
 def _copy(source, target):
@@ -41,16 +67,26 @@ def create(now=None):
     root = projects._storage("backups")
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     name = (now or datetime.now()).strftime(STAMP)
-    partial = root / (name + ".partial")
+    if (root / name).exists():
+        name += datetime.now().strftime("_%f")
+    partial = projects._storage("backups", name + ".partial")
     partial.mkdir(mode=0o700)
     saved, failed = [], []
     try:
+        complete = _existing(root)
+        last = complete[-1] if complete else None
         sources = [("registry", ("projects.sqlite",))]
         sources += [(p["id"], ("projects", p["id"], "roadmap.sqlite")) for p in projects.project_list()]
         for label, parts in sources:
             try:
                 source = projects._storage(*parts)
-                if not source.exists():
+                try:
+                    source.stat()
+                except FileNotFoundError:
+                    # A newly registered project can legitimately have no journal.
+                    # Losing a previously backed-up database is different.
+                    if last and last.joinpath(*parts).is_file():
+                        failed.append(label)
                     continue
                 _copy(source, partial.joinpath(*parts))
                 saved.append(label)
@@ -58,11 +94,14 @@ def create(now=None):
                 failed.append(label)
         if not saved:
             raise OSError("Nothing could be backed up")
-        path = partial.rename(root / name)
+        manifest = dict(atlas_backup=name, saved=saved, failed=failed)
+        (partial / _MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
+        path = _publish(partial, root / name)
     except BaseException:
         shutil.rmtree(partial, ignore_errors=True)
         raise
-    for old in _existing(root)[:-KEEP]:
+    # A partial snapshot must never evict a successful restore point.
+    for old in _existing(root, complete=not failed)[:-KEEP]:
         shutil.rmtree(old, ignore_errors=True)
     return {"path": path, "saved": saved, "failed": failed}
 

@@ -324,7 +324,7 @@ TOOLS = {
                 obj(dict(since=I, limit=I))),
     "history": ("Task events newest first. Set full for before/after.",
                 obj(dict(task_id=S, limit=I, before_seq=I, full={"type": "boolean"}), ["task_id"])),
-    "claim": ("Reserve for your desk and chat. Supply thread_id only when the client has no inherited session ID.",
+    "claim": ("Reserve for your desk and chat. For Claude Code MCP writes supply thread_id from the current shell. Omit for Codex.",
               obj(WRITE, EDIT)),
     "update": ("Lists replace. Preserve owner-feedback. Independent review to done needs unchanged content, proof with matching "
                "review_revision, five distinct 'case => observed result' checks including a challenge to the main claim, and files in reviewed evidence. For human_review, "

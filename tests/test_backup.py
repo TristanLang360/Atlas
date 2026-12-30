@@ -1,6 +1,7 @@
 from contextlib import closing
 from datetime import datetime, timedelta
 import sqlite3
+from unittest.mock import patch
 from support import AtlasCase
 import projects
 
@@ -68,3 +69,49 @@ class Backup(AtlasCase):
         for n in range(15):
             self.backup.create(DAY + timedelta(days=n))
         self.assertTrue(keep.is_dir())
+
+    def test_timestamp_alone_neither_suppresses_nor_owns_a_backup(self):
+        keep = self.home / "backups" / DAY.strftime(self.backup.STAMP)
+        keep.mkdir(parents=True)
+        note = keep / "personal.txt"
+        note.write_text("keep me")
+        with patch.object(self.backup, "KEEP", 1):
+            self.assertIsNotNone(self.backup.daily(DAY))
+            self.backup.daily(DAY + timedelta(days=1))
+        self.assertEqual(note.read_text(), "keep me")
+
+    def test_partial_snapshots_retry_and_never_evict_last_complete_copy(self):
+        initial = self.backup.create(DAY)
+        copy = self.backup._copy
+
+        def failure(source, target):
+            if source.parent.name == "demo":
+                raise OSError("temporary failure")
+            copy(source, target)
+
+        with patch.object(self.backup, "KEEP", 2):
+            with patch.object(self.backup, "_copy", failure):
+                for i in range(1, 5):
+                    result = self.backup.daily(DAY + timedelta(days=i))
+                    self.assertEqual(result["failed"], ["demo"])
+            self.assertEqual(count(initial["path"] / "projects/demo/roadmap.sqlite"), 3)
+            self.assertEqual(len(self.folders()), 3)
+            retry = self.backup.daily(DAY + timedelta(days=4, hours=1))
+            self.assertEqual(retry["failed"], [])
+            self.assertEqual(count(retry["path"] / "projects/demo/roadmap.sqlite"), 3)
+
+    def test_missing_previous_journal_is_partial(self):
+        self.backup.create(DAY)
+        journal = self.home / "projects/demo/roadmap.sqlite"
+        journal.rename(journal.with_suffix(".offline"))
+        self.assertEqual(self.backup.create(DAY + timedelta(days=1))["failed"], ["demo"])
+
+    def test_transient_publish_failure_retries(self):
+        partial = self.home / "staging"
+        partial.mkdir()
+        destination = self.home / "final"
+        rename = type(partial).rename
+        with patch.object(type(partial), "rename",
+                          side_effect=[PermissionError("busy"), destination]) as call:
+            self.assertEqual(self.backup._publish(partial, destination), destination)
+            self.assertEqual(call.call_count, 2)

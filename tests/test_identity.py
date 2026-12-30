@@ -29,3 +29,29 @@ class ClaudeSessionIdentity(AtlasCase):
     def test_codex_identity_keeps_precedence(self):
         self.session(CODEX_THREAD_ID="codex-a", CLAUDE_CODE_SESSION_ID="claude-a")
         self.assertEqual(store.identity("builder"), ("builder", "codex-a", "environment"))
+
+    def test_implicit_resume_mismatch_cannot_approve_through_mcp(self):
+        from mcp_server import Server
+        self.session(CLAUDE_CODE_SESSION_ID="author")
+        self.submit()
+        self.session(CLAUDE_CODE_SESSION_ID="startup")
+        server = Server()
+        args = dict(project="demo", task_id="GUIDE-1", desk="qa", reason="Verify",
+                    expected_revision=self.task()["revision"], patch={"status": "done"},
+                    proof=self.proof())
+        for extra in ({}, {"thread_id": "author"}):
+            with self.assertRaisesRegex(ValueError, "current shell"):
+                server.run("update", {**args, **extra})
+        self.assertEqual(self.task()["status"], "review")
+        self.session(CLAUDE_CODE_SESSION_ID="reviewer")
+        result = server.run("update", dict(args, thread_id="reviewer"))
+        self.assertEqual(result["status"], "done")
+
+    def test_claude_mcp_cannot_record_wrong_implementer_on_resume(self):
+        from mcp_server import Server
+        self.session(CLAUDE_CODE_SESSION_ID="startup")
+        args = dict(project="demo", task_id="GUIDE-1", desk="builder", reason="Build",
+                    expected_revision=1, thread_id="actual")
+        with self.assertRaisesRegex(ValueError, "current shell"):
+            Server().run("claim", args)
+        self.assertEqual(self.task()["revision"], 1)

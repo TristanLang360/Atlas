@@ -1,5 +1,6 @@
 """Atlas local MCP stdio server. UTF-8 newline JSON-RPC, no network."""
 import json
+import os
 import sqlite3
 import sys
 from commands import TOOLS, routed as call, definitions
@@ -27,6 +28,13 @@ class Server:
         # Reuse presentation fields only. Never cache identity, project or revision.
         if not isinstance(args, dict) or "desk" not in args:
             return call(name, args)
+        # Claude may give a resumed chat's MCP process a fresh startup ID.
+        # Require corroboration from the current shell before journaling work.
+        if not os.getenv("CODEX_THREAD_ID") and os.getenv("CLAUDE_CODE_SESSION_ID"):
+            if args.get("thread_id") != inherited_session():
+                raise ValueError("Claude Code writes require thread_id from the current shell's "
+                                 "CLAUDE_CODE_SESSION_ID matching MCP. If different, restart "
+                                 "with claude --resume <session-id> and reconnect Atlas.")
         key = (args.get("project"), args.get("desk"),
                args.get("thread_id") or inherited_session())
         if not all(v is None or isinstance(v, str) for v in key):
