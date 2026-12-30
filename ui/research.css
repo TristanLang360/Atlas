@@ -1,0 +1,53 @@
+.workspace main.research{overflow:auto;flex:1;min-height:0;container-type:inline-size;color:#202f40;padding:0}
+.studyLayout{max-width:1250px;margin:auto;padding:30px clamp(16px,4cqw,56px) 54px;zoom:var(--reading,1)}
+.studyHeading,.studyTop,.studyLinkHeading,.studySearch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.studyHeading,.studyTop{justify-content:space-between}
+.studyHeading{margin-bottom:20px}
+.studyHeading label,.studyLinkHeading{color:#26665f}
+.studyHeading h1{font-size:38px;line-height:1.12;margin:6px 0}
+.paper .studyHeading h1,.paper .studyRecord h2{font-family:"Architects Daughter",cursive;letter-spacing:0}
+.studySearch{flex-wrap:nowrap;width:min(100%,360px);padding:0 12px;background:#fff;border:1px solid #c6cecf;border-radius:9px;color:#4a5b69}
+.studySearch:focus-within{outline:2px solid #3f746d}
+.studySearch input{min-width:0;width:100%;padding:12px 0;outline:none;font-size:14px}
+.studySplit{display:grid;grid-template-columns:minmax(240px,32%) minmax(0,1fr);gap:25px;align-items:start}
+.workspace main.research :is(.studyList,.studyRecord,.studyEmpty){margin:0;max-width:none}
+.workspace main.research .studyList{padding:0}
+.studyList,.studyRecord,.studyEmpty{background:#fffefa;border:1px solid #d7dad4;border-radius:10px;overflow-wrap:anywhere}
+.plain :is(.studyList,.studyRecord,.studyEmpty){background:white}
+.studyList{position:sticky;top:16px;overflow:auto;max-height:calc(100dvh / var(--reading,1) - 120px);scrollbar-width:thin}
+.studyList>div{position:sticky;top:0;background:#f4f5f0;font-size:12px;font-weight:650;color:#50606c;padding:12px 17px;z-index:1}
+.studyList>button{display:grid;width:100%;grid-template-columns:1fr;border-top:1px solid #e5e7e2;border-radius:0;padding:16px 17px;justify-items:start;gap:8px}
+.studyList>button[aria-current]{background:#e3f1ea;box-shadow:inset 4px 0 #297568;color:#183d38}
+.studyList>button:focus-visible{outline-offset:-3px}
+.studyList>button>span:first-child,.studyTop>span:first-child{font:600 12px/1.4 Consolas,monospace;color:#50606c}
+.studyList strong{font-size:15px;line-height:1.38;font-weight:620}
+.studyRecord{padding:clamp(16px,3.2cqw,38px);box-shadow:0 5px 18px #2b405509}
+.studyRecord h2{font-size:clamp(23px,3cqw,31px);line-height:1.25;margin:14px 0}
+.studyRecord p{white-space:pre-wrap;margin:16px 0;color:#415365;font-size:15px}
+.studyRecord .studyOpen,.studyEmpty button{background:#214d48;color:#fff;padding:9px 13px;font-weight:600}
+.studyRecord .studyOpen:hover,.studyEmpty button:hover{background:#13695e}
+.studyRecord dl{margin:22px 0 10px}
+.studyRecord dl>div{border-top:1px solid #e0e4df;display:grid;grid-template-columns:24% 1fr;gap:12px;padding:11px 0;line-height:1.55}
+.studyRecord dt{font-weight:650;font-size:13px}
+.studyRecord dd{margin:0;white-space:pre-wrap}
+.studyRecord code{display:block;font-size:13px;padding:5px 0;white-space:pre-wrap}
+.studyUnknown,.studyLinks small,.studyRecord>small{color:#64707b;font-size:13px}
+.studyLinks{padding:5px 0 16px;border-block:1px solid #dce1dd;margin:16px 0;overflow-wrap:anywhere}
+.studyLinkHeading{margin:11px 0;font-size:14px;font-weight:680}
+.studyLinkHeading button{margin-left:auto;font-size:13px;font-weight:550}
+.studyLinks>button,.studyMissing{width:100%;align-items:baseline;display:flex;gap:9px;padding:7px 0;font-size:14px;color:#365477}
+.studyLinks>button b,.studyMissing b{font-family:Consolas,monospace;min-width:0}
+.studyLinks>button span{flex:1}
+.studyMissing{color:#8b542d}
+.studyEditor .inlineField{background:#fff;border:1px solid #65998d;padding:8px;margin:8px 0;border-radius:6px}
+.studyEmpty{text-align:center;padding:64px 24px}
+.studyEmpty h2{margin:14px 0}
+.studyEmpty p{max-width:480px;margin:auto}
+.studyEmpty button{margin:auto}
+@container (max-width:720px){
+ .studySplit{grid-template-columns:minmax(0,1fr);gap:14px}
+ .studyList{position:relative;top:auto;max-height:32dvh}
+ .studyRecord dl>div{grid-template-columns:1fr;gap:4px}
+ .studyHeading{align-items:flex-start;flex-direction:column}
+}
+

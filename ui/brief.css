@@ -1,0 +1,52 @@
+.jump{margin-right:auto}.jumpSheet{position:absolute;z-index:20;top:calc(100% + 3px);left:50%;transform:translateX(-50%);width:min(740px,96%);max-height:min(64vh,615px);overflow:auto;padding:6px 18px 18px;background:white;border:1px solid #cfd3db;border-radius:12px;box-shadow:0 9px 30px #16233820}
+.jumpSheet>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:3px}
+.jumpSheet b{display:block;color:#1d2b44;margin:12px 5px 6px;font:19px "Architects Daughter","Segoe Print",cursive}
+.jumpSheet button{padding:7px 5px;gap:9px;font-size:13px}
+.jumpSheet small{font-size:12px;color:#566481}
+.workspace main.doc .papertext>h3{display:block;text-align:center}
+.workspace main.doc .papertext>h3:has(+article){margin-bottom:18px}
+.workspace .papertext>.top h3{margin:0}
+.overview .grid.adaptive{grid-template-columns:minmax(0,1fr) minmax(315px,31%);gap:15px 24px;padding:12px 18px}
+.reportTitle,.checkpoints{grid-column:1/-1;display:flex;gap:32px;align-items:center}
+.reportTitle>div:first-child{min-width:230px}
+.reportTitle h1,.reportTitle p,.briefRows h3,.overview section h3{font-family:"Architects Daughter",'Segoe Print',cursive;font-weight:500}
+.reportTitle p{font-size:21px;margin:0 0 5px;color:#172743}
+.reportTitle span{font-size:14px;color:#46546b}
+.reportTitle button{margin-left:auto;background:#1b2a40;border-radius:8px;padding:10px 16px;color:white;white-space:nowrap}
+.overview .adaptive h1{font-size:32px}
+.reportTitle label{color:#536277;font-size:11px;letter-spacing:.11em}
+.checkpoints{gap:32px;padding:10px 13px 14px;background:#ffffffcf;border:1px solid #e1e0d7;border-radius:8px}
+.checkpoints>div{position:relative;flex:1;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center;padding:1px 10px}
+.checkpoints small{grid-column:1/-1;font-size:12px;color:#475776}
+.checkpoints>div:first-child small{color:#13499e;font-weight:700}
+.checkpoints strong{font-weight:600;font-size:15px}
+.checkpoints span{color:#526278;font-size:12px}
+.checkpoints svg{position:absolute;right:-21px;top:40%;color:#637186}
+.checkpoints>div:last-child svg{display:none}
+.briefRows{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.briefRows>div{padding:10px 16px;max-height:368px;overflow:auto;background:#fffffff0;box-shadow:0 2px 5px #0001;border:1px solid #e2e3de;border-radius:6px}
+.briefRows button{width:100%;padding:6px 2px;gap:10px;line-height:1.35;margin-top:4px;text-align:left}
+.briefRows button span{display:grid;gap:2px;font-size:14px;font-weight:550}
+.briefRows svg{flex-shrink:0}
+.briefRows small{color:#475870;font-size:12px;font-weight:450}
+.overview .adaptive h3{font-size:20px;font-weight:500}
+.overview .logBand{grid-column:1;grid-row:4}
+.overview .grid.adaptive aside{grid-column:2;grid-row:3/5}
+.overview .recent{margin-bottom:0}
+.overview .activity>small{grid-column:1}
+.overview .past{max-height:141px}
+.overview .stats button,.overview .bars button{font-size:13px}
+.overview .grid.adaptive section{border-radius:6px}
+.overview .grid.adaptive .bars button{padding-block:5px}
+.tagInk{transform:translate(-100%,-50%);font-size:14px}
+.doc .papertext>h3{justify-content:center}
+.briefRows>div{max-height:434px}
+.checkpoints span{white-space:nowrap}
+.workspace .peek{background:#fffefa;padding:18px 21px}
+.workspace .peek h3{font-size:23px;line-height:1.25;letter-spacing:0;margin:14px 0}
+.workspace .peek p{--rule:25px;font-size:15px;line-height:var(--rule);padding:0;margin:0 0 8px;color:#243146;background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#d8e1ed 0);background-size:100% var(--rule);background-position:0 0;background-origin:content-box}
+.workspace .peek p b{line-height:inherit}
+.workspace .peek .top{justify-content:space-between}
+.workspace .peek .flex{margin-top:10px}
+.workspace .peek small{font-size:12px;color:#495b6e}
+.workspace .peek .top small{order:4;flex-basis:100%}

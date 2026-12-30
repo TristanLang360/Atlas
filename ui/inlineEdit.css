@@ -1,0 +1,84 @@
+.inlineField{cursor:text;overflow-wrap:anywhere;white-space:pre-wrap}
+.inlineFieldActive{position:relative;min-width:0}
+.inlineEdit{display:contents;font:inherit;color:inherit;cursor:text}
+.liveText{font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;outline:none;border:0;background:transparent;box-shadow:none;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;caret-color:currentColor;-webkit-user-select:text;user-select:text}
+.liveText:empty:before{content:attr(data-placeholder);color:#7d8390;pointer-events:none}
+.inlineActions{position:absolute;right:0;bottom:100%;display:flex;justify-content:flex-end;align-items:center;gap:2px;line-height:1;user-select:none;background:transparent;border-radius:4px;z-index:5;text-decoration:none}
+.workspace .inlineEdit .inlineActions button{display:inline-flex;align-items:center;justify-content:center;width:25px;min-width:25px;height:24px;padding:5px;border:0;border-radius:4px;background:transparent;box-shadow:none;color:#596473;transition:background-color .12s ease,color .12s ease}
+.workspace .inlineEdit .inlineActions button:first-child{color:#226c57}
+.workspace .inlineEdit .inlineActions button:hover:not(:disabled){background:#172b3a0c;color:#172b3a}
+.workspace .inlineEdit .inlineActions button:focus-visible{outline:1px solid #87949b;outline-offset:1px}
+.workspace .inlineEdit .inlineActions button svg{width:16px;height:16px;stroke-width:1.9}
+.inlineEdit button:disabled{opacity:.45}
+.inlineConflict,.inlineEdit [role=alert]{display:block;font:12px/1.4 'Inter Variable',sans-serif;color:#88442c;background:#fff9e6;padding:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.inlineHint{display:block;font:12px/1.4 'Inter Variable',sans-serif;color:#64717a}
+.inlineConflict span{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.inlineConflict button{font:inherit}
+.workspace .workSheet:has(.inlineEdit):hover{transform:none}
+.workSheet:focus-visible{outline:2px solid #4b7c80}
+.passNote .inlineField{display:block}
+.atlasCanvasEdit{position:absolute;z-index:6;pointer-events:auto;min-width:0;line-height:1.25}
+.atlasCanvasEdit .liveText{display:block;background:transparent;min-height:1.25em;max-height:var(--edit-height,none);overflow:auto;scrollbar-width:thin}
+.workspace .workSheet{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.workspace .workSheet:hover{box-shadow:0 0 0 1.5px #7266ba,0 7px 12px #22243017}
+.taskFields{min-width:0}
+.taskFields p{overflow-wrap:anywhere}
+.taskFields p:has(.inlineFieldActive){position:relative}
+.taskFields p:has(.inlineFieldActive) .inlineActions{right:0;bottom:100%}
+.workspace .taskFields .addField{display:inline-flex;align-items:center;gap:5px;background:transparent;border:0;box-shadow:none;color:#56677a;font:500 12px/1.4 'Inter Variable',sans-serif;padding:3px 0;cursor:pointer}
+.workspace .taskFields .addField:hover{color:#182e3a}
+.taskFields.detail p{margin:12px 0}
+.taskFields.compact>p{margin:0 0 8px}
+
+
+
+.workspace .peek.held .noteBody h3+.taskFields>p:first-child{margin-top:14px}
+.taskFields.compact>p:first-child{font-size:15px}
+
+
+.fieldPopup{position:fixed;z-index:3000;width:min(252px,calc(100vw - 16px));padding:5px;border:1px solid #d6d9dc;border-radius:8px;background:#fffefa;box-shadow:0 6px 24px #26334a24;overflow:auto;max-height:calc(100dvh - 16px);color:#263347;font:13px/1.35 'Inter Variable',sans-serif}
+.fieldPopup button{display:flex;align-items:center;width:100%;min-height:34px;gap:10px;padding:7px 9px;border:0;background:transparent;color:inherit;border-radius:5px;text-align:left;font:inherit}
+.fieldPopup button:is(:hover,:focus-visible){background:#edf0f1;outline:0}
+.fieldPopup button:disabled{opacity:.5}
+.fieldPopup button svg{flex:none;color:#596978}
+.fieldPopup button span{flex:1}
+.fieldPopup hr{border:0;border-top:1px solid #e4e6e6;margin:4px}
+.fieldPopup kbd{font:11px 'Inter Variable',sans-serif;color:#657381}
+.inlineActions small{font:11px/1.5 'Inter Variable',sans-serif;color:#6d7781}
+.editNotice{position:fixed;bottom:16px;left:50%;translate:-50% 0;z-index:3000;background:#fffefa;padding:8px 12px;color:#253849;font:13px 'Inter Variable',sans-serif;border:1px solid #d5dadd;border-radius:6px;box-shadow:0 3px 15px #26334418;pointer-events:none}
+
+
+.workspace header .commandTrigger{display:flex;align-items:center;gap:10px;width:min(360px,31vw);margin-left:auto;padding:8px 11px;border:1px solid #d9dce1;border-radius:7px;background:transparent;color:#677382;text-align:left;font:13px 'Inter Variable',sans-serif}
+.commandTrigger span{flex:1;white-space:nowrap}
+.commandTrigger kbd,.commandPalette kbd{font:11px 'Inter Variable',sans-serif;border:1px solid #e1e3e4;border-radius:4px;padding:2px 5px;color:#596978}
+.commandPalette{position:fixed;inset:14vh 0 auto;margin:0 auto;width:min(560px,calc(100vw - 26px));padding:0;border:1px solid #d4dadd;border-radius:11px;background:#fffefa;box-shadow:0 16px 70px #19263940;color:#1c2b3d;font:14px 'Inter Variable',sans-serif}
+.commandPalette::backdrop{background:#24304229}
+.commandInput{display:flex;align-items:center;gap:13px;padding:14px 16px;border-bottom:1px solid #eaebeb}
+.commandInput input{flex:1;min-width:0;font:16px 'Inter Variable',sans-serif;padding:6px 0;border:0;background:transparent;outline:0;color:inherit}
+.commandResults{max-height:min(460px,56vh);overflow:auto;padding:6px}
+.commandResults button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:none;background:transparent;border-radius:6px;text-align:left;color:inherit;font:inherit}
+.commandResults button[aria-selected=true]{background:#edf0f2}
+.commandResults button>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.commandResults button small{display:block;color:#687789;font-size:11px;margin-top:3px}
+.commandResults button svg{flex:none;color:#5b6b79}
+.commandFooter{display:flex;justify-content:flex-end;gap:14px;border-top:1px solid #eaebeb;padding:9px 14px;color:#667483;font:11px 'Inter Variable',sans-serif}
+
+.fieldPopup button:last-child:has(svg.lucide-trash-2),.nodeMenu .menuDelete{color:#973e3a}
+.deleteTaskSheet{width:min(460px,calc(100vw - 24px))}
+.deleteTaskBrief{display:flex;gap:12px;align-items:center;padding:12px;background:#f6f1ef;border-radius:7px}
+.deleteTaskBrief svg{color:#a84d42;flex:none}
+.deleteTaskBrief small{display:block;color:#667485;margin-top:4px}
+.deleteTaskSheet p{font:13px/1.5 'Inter Variable',sans-serif;margin:8px 0}
+.deleteImpact{background:#fff3df;padding:10px;border-radius:6px;font:12px/1.5 'Inter Variable',sans-serif}
+.deleteImpact b{display:flex;align-items:center;gap:7px}
+.deleteImpact>div{max-height:120px;overflow:auto}
+.deleteImpact span{display:block;padding:2px 0}
+.deleteActions{display:flex;justify-content:flex-end;gap:10px;margin-top:15px}
+.deleteActions .danger{background:#923f38;color:white;border:1px solid #923f38}
+.deleteActions .danger:disabled{opacity:.45}
+.deleteTaskSheet form label{display:block;margin:8px 0}
+.deleteTaskSheet input{width:100%;padding:9px;border:1px solid #c6cbd0;border-radius:6px;font:14px 'Inter Variable',sans-serif}
+
+.shell>nav .logo{display:flex;align-items:center;gap:10px;color:#24323d}
+.shell>nav .logo img{flex:0 0 28px;object-fit:contain}
+.shell>nav .logo span{font:620 22px/1.1 'Inter Variable',sans-serif;letter-spacing:-.9px;color:#24323d}

@@ -1,0 +1,24 @@
+.atlasSheet.recordForm{width:min(638px,calc(100vw - 26px));padding:22px;max-height:min(810px,calc(100dvh - 28px))}
+.recordForm form{display:flex;flex-direction:column;gap:12px;min-height:0}
+.draftFields{display:grid;gap:15px;overflow:auto;padding:3px 10px 5px 3px;overscroll-behavior:contain}
+.draftField{display:grid;gap:5px;min-width:0}
+.draftField label{font:580 13px/1.45 'Inter Variable',sans-serif;color:#38485c}
+.draftField :is(input,textarea){width:100%;box-sizing:border-box;background:#fff;font:15px/1.5 'Inter Variable',sans-serif;border:1px solid #b8c1cb;border-radius:7px;padding:9px 12px;color:#1b283d;resize:vertical}
+.draftField :is(input,textarea):focus{outline:2px solid #247289;outline-offset:0}
+.draftFooter{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.draftFooter>:first-child{margin-right:auto}
+.recordForm small{font-size:13px;color:#455574}
+.recordForm [role=alert]{color:#842c1f}
+.draftFooter button{font-weight:570;padding:8px 14px}
+.draftFooter .commitText{background:#1c3044;color:white}
+.draftFooter button:disabled{opacity:.5}
+.atlasSheet.gateForm.paper{background:linear-gradient(150deg,#fffad4,#fff4a8);border-radius:3px 4px 23px 3px}
+.gateForm.paper .draftField :is(input,textarea){font:19px/1.5 'Architects Daughter',cursive;background:#fffef790;border-color:#b4a972}
+.workspace .notePlane .passNote{pointer-events:auto;cursor:text;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.peek.held .noteBody [data-field],.doc [data-field]{cursor:text}
+.peek.held .noteBody [data-field]:hover,.doc [data-field]:hover{background-color:#4871930d}
+.editTaskButton{font-weight:550;font-size:14px}
+.briefRows .startRule,.reportTitle>div>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.recordForm .conflictText{font:14px/1.45 'Inter Variable',sans-serif;max-height:120px;overflow:auto;overflow-wrap:anywhere;padding:8px;background:#fff2dd}
+.recordForm .conflictText button{font-weight:600;margin-left:6px}
+.readerBody del{color:#5a6780}

@@ -1,0 +1,116 @@
+/* Native top-layer dialogs remain above the drawing and every pinned sheet. */
+.atlasSheet{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:20px;width:min(590px,calc(100vw - 32px));max-height:calc(100dvh - 34px);color:#19273b;border:1px solid #bbbebd;background:#fffef9;border-radius:14px;box-shadow:0 18px 70px #15203325,0 3px 8px #242b3917;font:14px/1.4 'Inter Variable','Segoe UI',sans-serif}
+.atlasSheet[open]{display:flex;flex-direction:column;gap:15px}
+.atlasSheet.anchored{margin:0;inset:auto}
+.atlasSheet::backdrop{background:#1a243438}
+.atlasSheet.anchored::backdrop{background:#1a243409}
+.atlasSheet .sheetHead,.prefRow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheetHead h2{font:23px/1.2 "Architects Daughter",'Segoe Print',cursive;letter-spacing:0}
+.atlasSheet .sheetHead>button{padding:5px;color:#405065}
+.atlasSheet button:hover,.atlasSheet button:focus-visible{background:#eeeef7;color:#17243a}
+.atlasSheet :is(.pickList,.jumpOptions,.prefList,.revisionBody){overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9799aa #f2f2ed}
+.atlasSheet button:focus-visible,.shell button:focus-visible{outline:2px solid #554fb5;outline-offset:-2px}
+.workspace .pickerButton,.atlasSheet .pickerButton{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:34px;background:#fffefa;color:#1d2b40;border:1px solid #c6c9ce;padding:6px 11px;border-radius:9px;font-weight:570;white-space:nowrap}
+.workspace .pickerButton svg:last-child{color:#54617a;transition:transform .18s}
+.workspace .pickerButton[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.workspace .pickerButton span{display:inline-block;overflow:hidden;text-overflow:ellipsis;max-width:145px}
+.workspace header .projectPicker{margin-left:6px}
+.workspace .pickerButton[aria-expanded=true],.workspace .pickerButton:hover{background:#f5f4ee;border-color:#727782}
+.workspace .mapbar button.pinned,.workspace .mapbar button.pinned:hover,.shell>nav button.current,.workspace>header .pinned{background:#fff;color:#142036;box-shadow:0 1px 3px #292e4214,inset 0 0 0 1px #b4b8bc;border-color:transparent}
+.workspace .mapbar button.pinned svg,.shell>nav button.current svg{color:#202b42;stroke-width:2.25}
+.shell.paper>nav button.current,.paper .workspace .mapbar button.pinned{border-radius:10px 6px 9px 8px / 6px 9px 6px 8px}
+.workspace .mapbar button.pinned{box-shadow:0 1px 2px #19243610,inset 0 0 0 1.3px #3e495e}
+.shell .workspace .mapbar button.pinned:hover{box-shadow:inset 0 0 0 1.3px #141e2c;background:#f5f5ef}
+.atlasSheet.listPicker{width:min(276px,calc(100vw - 28px));padding:14px;gap:10px}
+.atlasSheet.listPicker .sheetHead{padding-left:6px}
+.atlasSheet.listPicker h2{font-size:19px}
+.pickList{display:grid;gap:5px;max-height:48dvh}
+.pickList button{padding:11px;gap:12px;font-weight:530;width:100%}
+.pickList button[aria-current=true],.prefRow button[aria-pressed=true]{background:#fff0b7;color:#192539}
+.pickList button>span{flex:1;overflow-wrap:anywhere}
+.pickList small{display:block;margin-top:4px;color:#505d70;line-height:1.5;font-size:13px;font-weight:400}
+.atlasSheet.jumpPicker{width:min(700px,calc(100vw - 32px));max-height:min(640px,76dvh)}
+.pickSearch{display:flex;align-items:center;gap:10px;background:white;border:1px solid #c5cad0;border-radius:8px;padding:9px 12px}
+.pickSearch input{flex:1;outline:none}
+.pickSearch:focus-within{border-color:#665aba}
+.jumpOptions>div+div{margin-top:19px}
+.jumpOptions h3{font:19px "Architects Daughter",'Segoe Print',cursive;letter-spacing:0;margin:0 7px 8px}
+.jumpOptions>div>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:4px}
+.jumpOptions button{padding:9px 7px;gap:10px;font-size:13px;line-height:1.3}
+.jumpOptions small{font-variant-numeric:tabular-nums;background:#efeee9;padding:3px 5px;border-radius:4px;font-size:12px}
+.prefRow{flex-wrap:wrap;padding:6px 0}
+.prefRow>div{display:flex;gap:4px;background:#eeeee9;border-radius:9px;padding:3px}
+.prefRow button{padding:6px 10px;font-size:13px}
+.prefRow button[aria-pressed=true]{box-shadow:0 1px 3px #0001}
+.prefRow:first-of-type{font-weight:600}
+.settingsSheet p{margin:0;font-size:13px}
+.resetPrefs{align-self:flex-start}
+.atlasSheet.settingsSheet{box-sizing:border-box;width:min(640px,calc(100vw - 28px));max-height:min(740px,calc(100dvh - 28px));gap:14px;padding:24px;background:#fffefa;color:#23334b}
+.atlasSheet.settingsSheet.paper{background:#fff9eb;border-color:#d7cbb4;border-radius:12px 10px 13px 9px / 11px 14px 10px 12px;box-shadow:0 2px 0 #f1e8d4,0 5px 0 -2px #d7c9b0,0 20px 52px #27304024}
+.settingsSheet .sheetHead{flex:none;padding:0 2px 8px;border-bottom:1px solid #e5e0d3}
+.settingsSheet .sheetHead h2{font-size:27px;color:#23334b}
+.settingsSheet.plain .sheetHead h2{font:650 22px/1.3 'Inter Variable','Segoe UI',sans-serif}
+.settingsTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;background:#eeeae0;border:1px solid #e7e2d6;border-radius:10px;flex:none}
+.settingsTabs button{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 8px;border:1px solid transparent;border-radius:7px;min-width:0;color:#506073;font:600 13px/1.35 'Inter Variable',sans-serif}
+.settingsTabs button[aria-selected=true]{background:#fffdf6;color:#23334b;border-color:#dcd9ce;box-shadow:0 1px 2px #2e354016}
+.settingsSheet.plain .settingsTabs{background:#f0f1f3;border-color:#e3e6e8}.settingsSheet.plain .settingsTabs button[aria-selected=true]{background:#fff;border-color:#dce0e5}
+.settingsBody{display:flex;flex-direction:column;gap:14px;overflow:auto;min-height:0;padding:2px 4px 4px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b4afa1 #f4f1e7}
+.settingsDefault,.settingsOverrides,.notificationPreferences section{padding:16px;border:1px solid #e2ddd0;border-radius:10px;background:#fffefa;min-width:0;box-shadow:0 1px 3px #22304708}
+.settingsSheet.paper :is(.settingsDefault,.settingsOverrides,.notificationPreferences section){background:#fffdf5;border-color:#e5dccb;border-radius:9px 7px 12px 7px / 7px 9px 8px 10px}
+.settingsDefault{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;flex:none}
+.settingsDefault h3,.settingsSectionHead h3{font:650 15px/1.3 'Inter Variable','Segoe UI',sans-serif;color:#283950;margin:0 0 5px}
+.settingsSheet.paper :is(.settingsDefault,.settingsSectionHead) h3{font:500 21px/1.18 'Architects Daughter','Segoe Print',cursive;color:#24334b}
+.settingsDefault p,.settingsSectionHead p{color:#687485;font-size:12px;line-height:1.4}
+.settingsDefaultChoices>div{display:flex;gap:4px;padding:3px;border-radius:8px;background:#f0eee6;white-space:nowrap}
+.settingsDefaultChoices button{display:flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:6px;padding:8px 10px;font:600 12px 'Inter Variable',sans-serif;color:#576476}
+.settingsDefaultChoices button[aria-pressed=true]{background:#fffdf6;color:#27364b;border-color:#d0c6b2;box-shadow:0 1px 2px #1e304513}
+.settingsSectionHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.settingsSectionHead .resetPrefs{display:flex;align-items:center;gap:6px;padding:5px 6px;white-space:nowrap;color:#405a79;font-size:12px;font-weight:600}
+.settingsOverrides .prefList{display:grid;gap:0;overflow:visible}
+.settingsOverrides .prefRow{padding:8px 0;gap:8px 12px;border-top:1px solid #eee9dc;display:grid;grid-template-columns:minmax(100px,1fr) auto;align-items:center}
+.settingsOverrides .prefRow>span{font:550 13px 'Inter Variable',sans-serif;color:#39485c}
+.settingsOverrides .prefRow>div{display:flex;justify-content:flex-end;gap:3px;border-radius:7px;background:#f0eee6;padding:3px}
+.settingsOverrides .prefRow button{padding:6px 8px;font-size:11px;white-space:nowrap;color:#5b6878;font-weight:550}
+.settingsOverrides .prefRow button[aria-pressed=true]{background:#fffdf4;color:#24334b;box-shadow:0 1px 2px #29374817,inset 0 0 0 1px #d3c7af}
+.settingsSheet.plain :is(.settingsDefaultChoices>div,.settingsOverrides .prefRow>div){background:#eef0f2}.settingsSheet.plain :is(.settingsDefaultChoices,.settingsOverrides .prefRow) button[aria-pressed=true]{background:white;color:#24334b;box-shadow:0 1px 2px #29374817,inset 0 0 0 1px #d9dce0}
+.settingsFooter{display:flex;justify-content:flex-end;align-items:center;border-top:1px solid #e6e2d5;padding-top:10px;flex:none}
+.settingsFooter .reloadPreference{display:flex;align-items:center;gap:7px;padding:7px 9px;color:#4b5e76;font-size:12px;font-weight:600;border-radius:7px}
+@media(max-width:480px){.atlasSheet.settingsSheet{padding:17px 12px;gap:10px}.settingsDefault,.settingsOverrides,.notificationPreferences section{padding:12px}.settingsOverrides .prefRow{grid-template-columns:1fr}.settingsOverrides .prefRow>div{justify-content:stretch}.settingsOverrides .prefRow button{flex:1}.settingsSectionHead .resetPrefs{gap:4px;padding:4px;font-size:11px}}
+.atlasSheet.activitySheet{width:min(630px,calc(100vw - 32px));padding:22px 25px}
+.atlasSheet .revisionPeek{min-height:0;gap:19px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.atlasSheet .revisionPeek strong{font-size:17px;white-space:normal;letter-spacing:-.02em}
+.atlasSheet .revisionPeek .flex{flex-wrap:wrap}
+.atlasSheet .revisionPeek .revisionBody{padding:8px 0;max-height:46dvh;overflow:auto}
+.atlasSheet .revisionPeek .revisionBody p{margin:11px 0 0}
+.atlasSheet.listPicker.changePicker{width:min(460px,calc(100vw - 32px))}
+.atlasSheet .revisionPeek button{min-height:34px;padding:6px 10px}
+.atlasSheet .revisionPeek button:disabled{pointer-events:none}
+.atlasSheet .pickerButton{min-width:0}
+.shell.plain .workspace{background:#f5f6f8}
+.shell.plain .workspace .surface{background:white!important}
+.shell.plain :is(h1,h2,h3,.workSheet strong,.reportTitle p,.row,.filters button,.passNote,.noteActions button,.logo,.overview button,.overview b,.donut div,.donut strong,.checkpoints strong,em),.atlasSheet.plain :is(h2,h3){font-family:'Inter Variable','Segoe UI',sans-serif!important;font-weight:600!important;letter-spacing:-.02em}
+.shell.plain :is(.workSheet,.passNote,.peek,article,.briefRows>div,section,.checkpoints,.papertext,.noteActions button,.reportTitle button){background:white!important;border:1px solid #d6d9df!important;border-radius:10px!important;box-shadow:0 2px 4px #232d4110!important;transform:none!important;filter:none}
+.shell.plain :is(.workSheet,.passNote,.peek,article):before,.shell.plain :is(.passNote,article):after{display:none}
+.shell.plain :is(.bars i,.stats i):after,.shell.plain .donut path[fill^="url"]{display:none}
+.shell.plain .workspace :is(.peek p,.peek h3,.workSheet p,.journal p,.briefRows h3,.bars button div,.stats button i,.checkpoints small){background-image:none!important;transform:none!important;border-radius:4px}
+.shell.plain .overview :is(.checkpoints strong,.reportTitle button){font-size:14px}
+.shell.plain .overview .adaptive h3,.shell.plain .passNote strong{font-size:18px}
+.shell.plain .passNote{font-size:15px}
+.shell.plain .noteActions button{font-size:13px}
+.shell.plain .filters button{font-size:13px}
+@media(max-width:780px){.workspace header .pickerButton span{max-width:85px}.workspace>header .projectPicker{margin:0;padding-inline:6px}.workspace>header .projectPicker svg:first-child{display:none}}
+@media(prefers-reduced-motion:no-preference){.atlasSheet[open]{animation:writeIn .14s ease-out}}
+
+
+
+.shell.plain .workspace .adaptive .bars button div,.shell.plain .workspace .adaptive .stats button i{transform:none;border:0;overflow:hidden;background:#edf0f5;border-radius:3px}
+.shell.plain .workspace .adaptive .bars button i{border-radius:0}
+.shell.plain .workspace .adaptive .bars button i:after,.shell.plain .workspace .adaptive .stats i:after{content:none}
+.shell.plain .workspace .adaptive .reportTitle>div,.shell.plain .workspace .adaptive .briefRows h3{background:none!important}
+.shell.plain .workspace .adaptive .checkpoints svg{width:18px;height:18px;right:-24px}
+.shell.plain .workspace .adaptive :is(.bars,.stats) b{font-size:13px; font-variant-numeric:tabular-nums}
+.shell.plain .workspace .adaptive .checkpoints small{transform:none}
+.shell.plain .workspace .adaptive .checkpoints>div:first-child small{background:#e9eef4;color:#37465d}
+.shell.plain .workspace :is(.passNote strong,.passNote span,.peek h3,.papertext h3){font-family:'Inter Variable',sans-serif!important}
+.shell.plain .workspace .peek:after{display:none}
+

@@ -1,0 +1,14 @@
+.surface,.workspace main.doc,.workspace main.overview{background-color:#fffefa!important;background-image:radial-gradient(#bcc1c6 1.25px, transparent 1.5px)!important;background-size:20px 20px!important}
+.paperOverlay{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.notePlane{position:absolute;top:0;left:0;transform-origin:0 0}
+.passNote{position:absolute;width:420px;min-height:139px;transform:rotate(-.95deg);padding:17px 21px 18px;isolation:isolate;background:linear-gradient(160deg,#fff0a1 0%,#fff4ae 20%,#fff6b7 54%,#ffed90 98%);box-shadow:0 2px 3px #654f192a,4px 8px 11px -6px #573a145e;color:#202638;font:17px/1.36 "Architects Daughter",'Segoe Print',cursive;border-radius:1px 0 23px 2px}
+.passNote strong{display:block;font-size:21px;font-weight:500;margin-bottom:6px}
+.passNote:before{content:'';position:absolute;top:-9px;width:102px;height:23px;background:#eadfbfb5;left:153px;transform:rotate(3deg);clip-path:polygon(0 0,100% 0,98% 28%,100% 50%,98% 75%,100% 100%,0 100%,2% 73%,0 47%,2% 24%)}
+.passNote:after{content:'';position:absolute;bottom:0;right:0;width:26px;height:26px;border-radius:22px 0 22px 0;background:linear-gradient(135deg,#f4d665,#fff7c2 49%,#e0bf4a 55%,#fae483);box-shadow:-2px -2px 5px #92741729}
+.tagInk{display:flex;gap:.32em;align-items:center;position:absolute;transform:translateY(-50%);white-space:nowrap;border-radius:.4em;padding:.3em .53em;color:#141920;font-weight:550;line-height:1.12}
+.workspace .peek{background:repeating-linear-gradient(white 0 25px,#e8edf4 25px 26px);border:1px solid #d6dce3;border-radius:5px;box-shadow:1px 3px 0 #f1f0ec,2px 5px 0 #c9c8c4,0 9px 30px #16233822}
+.workspace .peek h3,.workspace main.doc h1,.workspace main.doc h3{font-family:"Architects Daughter",'Segoe Print',cursive;font-weight:500}
+.workspace .peek h3{font-size:22px}
+.peek .top{flex-wrap:wrap;gap:7px}
+.peek .top small{max-width:100%}
+

@@ -1,0 +1,173 @@
+.workspace>header .notificationBell{position:relative;display:grid;place-items:center;flex:none;width:34px;height:34px;min-width:34px;padding:0;border-radius:9px;border:1px solid transparent;background:transparent;color:#48566a;transition:background-color .16s,color .16s}
+.workspace>header .notificationBell:hover,.workspace>header .notificationBell[aria-expanded=true]{background:#eeefe9;color:#1e2c41}
+.notificationBell.hasUnread svg{color:#233752}
+.unreadBadge{position:absolute;top:0;right:0;min-width:15px;height:15px;padding:0 3px;display:grid;place-items:center;box-sizing:border-box;color:white;border:1px solid #fffefa;background:#4f649c;border-radius:9px;font:700 9px/1 'Inter Variable',sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+.workspace>header .notificationBell .unreadBadge{display:grid}
+.atlasSheet.notificationSheet{width:min(500px,calc(100vw - 24px));max-height:min(680px,calc(100dvh - 70px));padding:22px 18px 16px;gap:12px;background:#fffefa;color:#17243b}
+.notificationSheet .sheetHead{padding:0 3px 8px;border-bottom:1px solid #e1ded0}
+.notificationSheet .sheetHead h2{font:650 19px/1.3 'Inter Variable','Segoe UI',sans-serif;letter-spacing:-.035em}
+.notificationPanelToolbar,.notificationPanelTabs{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.notificationPanelToolbar{padding:0 3px 4px}
+.notificationPanelTabs{padding:3px;background:#eeefe9;border-radius:7px}
+.notificationPanelTabs button{display:flex;align-items:center;gap:4px;padding:5px 9px;font:600 12px/1.4 'Inter Variable',sans-serif;border-radius:5px;white-space:nowrap}
+.notificationPanelTabs button[aria-pressed=true]{background:#fffefa;color:#21314a;box-shadow:0 1px 3px #31445c17}
+.notificationPanelTabs button span{font-variant-numeric:tabular-nums;font-size:10px;color:#5d687a}
+.notificationMarkAll{display:flex;align-items:center;gap:5px;padding:6px 4px;font-size:12px;font-weight:600;color:#3d568f}
+.notificationMarkAll:disabled{opacity:.45;cursor:default}
+.notificationHistory{display:flex;flex-direction:column;gap:9px;overflow:auto;min-height:0;max-height:65dvh;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a9afa9 #f3f3ef;padding:2px 3px 2px}
+.notificationRow{position:relative;display:flex;align-items:flex-start;flex-shrink:0;gap:4px;min-width:0;padding:4px;border:1px solid #e4e6de;border-radius:10px;background:#fdfdfa;color:#17243b}
+.notificationRow.unread{background:#f2f7f2;border-color:#dae5d9}
+.notificationOpen{display:flex;gap:12px;align-items:flex-start;text-align:left;flex:1 1 0;min-width:0;width:auto;padding:12px 7px 12px 11px;color:#17243b!important;background:transparent;border:0;border-radius:7px;box-shadow:none}
+.notificationRow .notificationOpen:hover{background:#e8ece5}
+.alertIcon{height:34px;width:34px;flex:none;display:grid;place-items:center;border-radius:10px;box-sizing:border-box;box-shadow:inset 0 0 0 1px #2633440d}
+.notificationDetails{min-width:0;flex:1 1 0;display:grid;gap:5px;align-content:start}
+.notificationMeta{display:flex;align-items:center;gap:7px;min-width:0;font:500 11px/1.3 'Inter Variable',sans-serif;color:#5d687a;white-space:nowrap}
+.notificationMeta>b{font-weight:680;flex:none;color:#24334b}
+.notificationMeta>span{min-width:0;text-overflow:ellipsis;overflow:hidden;max-width:110px}
+.notificationMeta time{margin-left:auto;color:#697280;font-variant-numeric:tabular-nums;font-size:10px;flex:none}
+.notificationDetails>strong{display:block;white-space:normal;font:620 14px/1.35 'Inter Variable',sans-serif;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.notificationTask{display:flex;align-items:center;gap:4px;font:500 11px/1.3 'Inter Variable',sans-serif;color:#5d687a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notificationTask svg,.notificationTask img{flex:none;object-fit:contain}
+.notificationReason,.notificationBrief{font-size:12px;line-height:1.45;color:#505e70;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.notificationReason>b{color:#40536a;font-weight:650;padding-right:2px}.notificationBrief{color:#344862}
+.notificationChevron{flex:none;margin-top:13px;color:#8c98a8}
+.notificationSeen{display:grid;place-items:center;width:28px;height:28px;margin:16px 7px 0 0;padding:0;flex:none;border-radius:7px;background:#e8ede5;color:#24334b;border:none}
+.notificationSeen:hover{background:#d5e7d7!important;color:#205a41!important}
+.notificationEmpty{display:grid;justify-items:center;gap:8px;text-align:center;padding:36px 15px;color:#68778d;font-size:13px}
+.notificationEmpty strong{font:620 14px 'Inter Variable',sans-serif;color:#2b4059}
+.notificationLoad{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px 5px;color:#3d568f;font-weight:600;font-size:12px;margin-top:4px}
+.notificationOffline{display:flex;gap:7px;align-items:center;background:#fff3dc;border-radius:7px;padding:8px;color:#996211;font-size:11px}
+.notificationOffline svg{flex:none}
+.notificationToast{position:fixed;z-index:1000;right:18px;bottom:26px;width:min(450px,calc(100vw - 28px));padding:15px 14px 10px;box-sizing:border-box;border:1px solid #d6d9d4;border-radius:14px;background:#fffefa;color:#17243b;box-shadow:0 14px 48px #1c29402e,0 3px 12px #40506a16;font:14px/1.4 'Inter Variable','Segoe UI',sans-serif;animation:notificationEnter .22s cubic-bezier(.16,1,.3,1);max-height:calc(100dvh - 50px);overflow:auto;overscroll-behavior:contain}
+.notificationToastHead{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 11px;color:#24334b;font-size:14px}
+.notificationToastHead>span{display:flex;align-items:center;gap:7px}
+.notificationToastHead strong{font-weight:620}
+.notificationToastHead button{display:grid;place-items:center;width:26px;height:26px;padding:0;color:#68758b;border-radius:6px;background:transparent;border:0}
+.notificationToastHead button:hover,.notificationToastAll:hover{background:#eeefe9}
+.notificationToastRows{display:grid;gap:8px}
+.notificationToast .notificationRow{padding:3px 2px;box-shadow:none}
+.notificationBatchSummary{display:flex;flex-wrap:wrap;gap:6px 10px;padding:0 4px 11px}
+.notificationBatchSummary>span{display:flex;align-items:center;gap:4px;color:#24334b;font-size:11px;font-weight:550;line-height:1.4;white-space:nowrap}
+.notificationBatchSummary i{display:grid;place-items:center;width:19px;height:19px;border-radius:4px;font-style:normal}
+.notificationBatchSummary b{font-weight:700;font-variant-numeric:tabular-nums}
+.notificationToast .compact .notificationMeta time{font-size:9.5px}
+.notificationToast .notificationDetails{gap:5px}.notificationToast .notificationReason{-webkit-line-clamp:2;color:#405368}
+.notificationToast .notificationOpen{padding:10px 5px 10px 10px}
+.notificationToast .notificationSeen{margin:13px 6px 0 0}
+.notificationToast .notificationChevron{display:none}
+.notificationToastAll{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:6px;padding:9px;color:#26354e;border-radius:8px;font-weight:650;font-size:12px;background:transparent}
+.notificationToast .notificationSample{padding:14px 12px;gap:12px;align-items:flex-start}
+
+/* Whiteboard surfaces borrow the Atlas notebook's warm paper, small binding
+   edge and selectively handwritten headings; Normal stays crisp and neutral. */
+.notificationToast.paper,.atlasSheet.notificationSheet.paper{background:#fff9ea;border-color:#d4c9b3;border-radius:11px 9px 12px 8px / 10px 13px 9px 12px;box-shadow:0 1px 0 #fef9ed,0 4px 0 -1px #d7cdb7,0 12px 32px #34312425,0 3px 12px #40506a16}
+.notificationToast.paper::before,.notificationSheet.paper::before{content:'';display:block;position:absolute;top:6px;left:19px;right:19px;height:4px;pointer-events:none;background:radial-gradient(circle at 3px 2px,#c9bea4 1.3px,transparent 1.6px) 0 0/18px 4px repeat-x;opacity:.8}
+.notificationToast.paper{padding-top:18px}.notificationSheet.paper{padding-top:24px}
+.notificationToast.paper .notificationToastHead strong,.notificationSheet.paper .sheetHead h2{font:500 22px/1.18 'Architects Daughter','Segoe Print',cursive;letter-spacing:0;color:#24334b}
+.notificationToast.paper .notificationRow,.notificationSheet.paper .notificationRow{background:#fffdf6;border-color:#e3dccd;border-radius:8px 7px 10px 6px / 6px 9px 7px 10px}
+.notificationToast.paper .notificationRow.unread,.notificationSheet.paper .notificationRow.unread{background:#fffdf1;border-color:#dcd3bd;box-shadow:0 1px 2px #c4ba9e20}
+.notificationSheet.paper .notificationPanelTabs{background:#eee7d7;border-radius:8px 6px 9px 8px}
+.notificationSheet.paper .notificationPanelTabs button[aria-pressed=true]{background:#fffdf6;box-shadow:0 1px 2px #c4b69933}
+.notificationToast.paper .notificationRow .notificationOpen:hover,.notificationSheet.paper .notificationRow .notificationOpen:hover{background:#f5efde}
+.notificationToast.paper .notificationToastAll{font:600 13px/1.4 'Inter Variable',sans-serif;background:#f2ebd9;border:1px solid #e4d9c4}
+.notificationToast.paper .notificationToastAll:hover{background:#eae1cb}
+.notificationSheet.paper .notificationHistory{scrollbar-color:#c2b59c #f8f2e5}
+@keyframes notificationEnter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes notificationExit{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(8px) scale(.985)}}
+@keyframes notificationRowEnter{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}
+@keyframes badgeEnter{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.notificationToast.exiting{animation:notificationExit .18s cubic-bezier(.3,0,.5,1) forwards;pointer-events:none}
+.notificationToast .notificationRow{animation:notificationRowEnter .18s cubic-bezier(.16,1,.3,1)}
+.notificationToast .notificationRow:nth-of-type(2){animation-delay:30ms;animation-fill-mode:backwards}.notificationToast .notificationRow:nth-of-type(3){animation-delay:60ms;animation-fill-mode:backwards}
+.notificationBell .unreadBadge{animation:badgeEnter .18s cubic-bezier(.16,1,.3,1)}
+.notificationRow,.notificationOpen,.notificationSeen,.notificationMarkAll{transition:background-color .16s,color .16s}
+@media(prefers-reduced-motion:reduce){.notificationToast,.notificationToast.exiting,.notificationToast .notificationRow,.notificationBell .unreadBadge{animation:none}.notificationBell,.notificationRow,.notificationOpen,.notificationSeen,.notificationMarkAll{transition:none}}
+@media(max-width:450px){.notificationMeta time{font-size:9px}.notificationMeta>span{max-width:65px}.notificationMarkAll{font-size:11px}.notificationToast{right:14px;bottom:12px}.workspace>header .notificationBell{width:30px;min-width:30px}}
+.notificationPreferences{display:grid;gap:13px}
+.notificationDelivery>label,.notificationKinds label{display:flex;align-items:center;gap:11px;color:#35465e;font-size:13px;min-width:0;padding:11px 0;border-top:1px solid #ece8dc}
+.notificationDelivery>label>svg{flex:none;color:#51637a}
+.notificationPreferences label>span:not(.notificationKindIcon){flex:1;min-width:0}
+.notificationDelivery label strong{display:block;font-size:13px;font-weight:620;margin-bottom:3px;color:#31415b}
+.notificationDelivery label small{font-size:11px;color:#687485;display:block;line-height:1.45}
+.notificationPreferences input{appearance:none;position:relative;flex:none;width:36px;height:21px;cursor:pointer;margin:0;border-radius:12px;background:#e8e6df;border:1px solid #d4d0c3;transition:background .18s,border-color .18s}
+.notificationPreferences input::after{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:#87909b;transition:transform .18s,background .18s}
+.notificationPreferences input:checked{background:#dcecdf;border-color:#a8beae}.notificationPreferences input:checked::after{transform:translateX(15px);background:#385b4c}
+.notificationPreferences input:focus-visible{outline:2px solid #536e9b;outline-offset:2px}
+.notificationKinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.notificationKinds label{gap:9px;white-space:nowrap}
+.notificationKindIcon{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:7px}
+.notificationPreviewActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.notificationPreviewButton{display:flex;align-items:center;gap:8px;justify-self:start;border:1px solid #d8d4c6;background:#f9f6ec;border-radius:8px;padding:9px 11px;font-weight:600;font-size:12px;color:#26354e}.notificationPreviewButton span{font-size:10px;color:#687587;font-weight:500;margin-left:2px}
+.settingsSheet.plain .notificationPreviewButton{background:#f5f6f7;border-color:#dfe1e5}.settingsSheet.plain .notificationKinds label,.settingsSheet.plain .notificationDelivery>label{border-color:#e7e8eb}
+@media(max-width:480px){.notificationKinds{grid-template-columns:1fr}.notificationPreviewActions{display:grid;grid-template-columns:1fr}.notificationPreviewButton{justify-self:stretch}.notificationPreviewButton span{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.notificationPreferences input,.notificationPreferences input::after{transition:none}}
+
+/* The inbox is a single notebook list; toast cards retain their larger layout. */
+.atlasSheet.notificationSheet{width:min(430px,calc(100vw - 24px));padding:16px 14px 12px;gap:8px}
+.atlasSheet.notificationSheet.paper{padding-top:20px;background:#fffdf6}
+.notificationSheet .sheetHead{padding:0 2px 7px}
+.notificationSheet.paper .sheetHead h2{font-size:21px}
+.notificationPanelToolbar{padding:0 2px 3px}
+.notificationHistory{gap:0;padding:0 3px 0 0;max-height:min(550px,calc(100dvh - 185px));scrollbar-gutter:stable}
+.notificationInboxRow{flex:none;min-width:0;padding:0;margin:0;border:0;border-bottom:1px solid #e5e3d9;border-radius:0;background:transparent;box-shadow:none;position:relative}
+.notificationInboxRow:last-of-type{border-bottom:0}
+.notificationInboxLine{display:flex;align-items:flex-start;gap:2px;min-width:0;padding:5px 0}
+.notificationInboxRow .notificationOpen{padding:5px 3px 5px 6px;gap:9px;border-radius:6px;align-self:stretch}
+.notificationInboxRow .alertIcon{width:26px;height:26px;border-radius:6px;margin-top:2px}
+.notificationInboxRow .alertIcon svg{width:15px;height:15px}
+.notificationInboxRow .notificationDetails{gap:3px}
+.notificationInboxRow .notificationMeta{gap:6px;font-size:10px}
+.notificationInboxRow .notificationMeta time{font-size:10px}
+.notificationInboxRow .notificationDetails>strong{font-size:13px;line-height:1.25;font-weight:590}
+.notificationInboxRow .notificationTask{font-size:10px;line-height:1.25}
+.notificationInboxRow .notificationTask>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.notificationInboxRow .notificationReason{font-size:11px;line-height:1.35;-webkit-line-clamp:1;opacity:.9}
+.notificationInboxRow.unread .notificationDetails>strong{font-weight:690}
+.notificationInboxRow.unread .notificationMeta>b::before{content:'';display:inline-block;vertical-align:1px;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#476eac}
+.notificationInboxRow .notificationOpen:hover,.notificationInboxRow.expanded .notificationOpen{background:#f1efe5}
+.notificationInboxActions{display:flex;align-items:center;gap:1px;min-width:48px;padding-top:9px;flex:none}
+.notificationInboxActions button{display:grid;place-items:center;width:24px;height:25px;padding:0;margin:0;border:0;border-radius:5px;background:transparent;color:#617085}
+.notificationInboxActions button:hover{background:#ebe8dc;color:#25354a}
+.notificationInboxActions .notificationSeen:hover{background:#dcebe0!important}
+.notificationExpand svg{transition:transform .18s ease}
+.notificationExpand[aria-expanded=true] svg{transform:rotate(180deg)}
+.notificationInboxDetail{margin:0 6px 8px 41px;padding:7px 9px;background:#f4f1e8;border-radius:5px;color:#405064;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.notificationInboxDetail p{margin:0 0 6px}.notificationInboxDetail p:last-child{margin:0}
+.notificationInboxDetail b{font-weight:650;color:#25354a}
+.notificationSheet.plain .notificationInboxDetail{background:#f2f4f5}
+.notificationPreviewActions select{font:inherit;font-size:12px;border:1px solid #d8d4c6;background:#fffdf7;border-radius:7px;padding:8px;color:#26354e;min-height:34px}
+
+/* Compact paper cards under the bell. Arrivals reveal their own written content. */
+.notificationToast{bottom:auto;width:min(352px,calc(100vw - 24px));padding:9px 10px 7px;transform-origin:top right;animation:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#abb3ac #f4f0e6}
+.notificationToast.paper{padding-top:15px}
+.notificationToastHead{padding:1px 2px 7px;gap:6px;font-size:12px}
+.notificationToast.paper .notificationToastHead strong{font-size:18px;line-height:1.2}
+.notificationToastHead button{width:24px;height:24px}
+.notificationToastRows{gap:5px}
+.notificationToast .notificationRow,.notificationToast.paper .notificationRow,.notificationToast.paper .notificationRow.unread{border:1px solid #deded4;background:#fffdf4;border-radius:7px;box-shadow:none;padding:4px 1px 4px 7px;margin:0;animation:none;opacity:1}
+.notificationToast.plain .notificationRow{background:#fbfcfb;border-color:#dfe3e0}
+.notificationToast .notificationOpen{padding:5px 3px;gap:7px}
+.notificationToast .alertIcon{width:25px;height:25px;border-radius:6px;margin-top:2px}
+.notificationToast .alertIcon svg{width:15px;height:15px}
+.notificationToast .notificationDetails{gap:3px}
+.notificationToast .notificationDetails>strong{font-size:12px;line-height:1.25}
+.notificationToast .notificationTask{font-size:10px}
+.notificationToast .notificationReason{font-size:11px;-webkit-line-clamp:1}
+.notificationToast .notificationMeta time{font-size:9px}
+.notificationToast .notificationSeen{width:22px;height:24px;background:transparent;margin:8px 0 0}
+.notificationToast .notificationSample{padding:8px 6px 8px 10px;gap:8px}
+.notificationToast .notificationSample .notificationReason{-webkit-line-clamp:2}
+.notificationToast .notificationBatchSummary{gap:4px 8px;padding:0 2px 5px;line-height:1.2}
+.notificationToast .notificationBatchSummary>span{font-size:10px;gap:3px}.notificationToast .notificationBatchSummary i{width:16px;height:16px}
+.notificationToast .notificationToastAll,.notificationToast.paper .notificationToastAll{padding:6px;margin:3px 0 0;font-size:11px;border:0;background:transparent;box-shadow:none}
+.notificationToast::after{display:none}
+.notificationWriting{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:2;opacity:0}
+.notificationWriting[data-writing-state="writing"]{opacity:1}
+.notificationWriting[data-writing-state="done"],.notificationWriting[data-writing-state="pending"]{display:none}
+.notificationWriting>svg{position:absolute;left:-4px;top:-51px;width:48px;height:55px;overflow:visible;transform-origin:4px 51px;transform:rotate(var(--marker-tilt,0deg));filter:none}
+.notificationToast.exiting{animation:markerErasePaper .76s linear both;pointer-events:none;overflow:hidden}
+.notificationMarker{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+@keyframes markerErasePaper{0%,85%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.notificationToast,.notificationToast.exiting,.notificationToast .notificationRow{animation:none}.notificationMarker,.notificationWriting{display:none}}
+@media(max-width:450px){.notificationInboxActions{min-width:44px}.notificationInboxActions button{width:22px}.notificationInboxRow .notificationMeta time{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.notificationExpand svg{transition:none}}

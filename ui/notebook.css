@@ -1,0 +1,116 @@
+/* Keep the paper in place. Only the ink fades on navigation. */
+.workspace{background:#fffefa radial-gradient(#bfc4cb 1.1px,transparent 1.5px) 0 0/21px 21px}
+.workspace main.notebook,.workspace main.doc,.workspace main.overview{background:transparent!important}
+@keyframes writeIn{from{opacity:.28;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+.workspace main>*,.peek{animation:writeIn .19s ease-out}
+.shell nav button,.workspace button{transition:background-color .14s,box-shadow .14s,color .14s}
+}
+.workspace main.notebook>*{max-width:1250px!important}
+.notebook h1,.workSheet strong,.journal .row,.notebook .filters button{font:500 20px/1.3 "Architects Daughter",'Segoe Print',cursive;letter-spacing:0}
+.notebook h1{font-size:clamp(31px,3vw,43px)}
+.notebook>p{color:#2b3a54;font-size:18px!important;margin:8px auto 18px}
+.notebook>label{color:#4a5770}
+.notebook .filters{gap:8px;padding-bottom:10px}
+.notebook .filters button{background:#fffefa;color:#233045;font-size:15px;border:1px solid #abb1ba;padding:7px 11px;border-radius:8px 5px 8px 6px / 6px 9px 5px 8px}
+.notebook .filters button.on{background:#ffe996;color:#101924;border-color:#544c39}
+.workSheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:27px 25px;align-items:stretch;padding:9px 2px 40px}
+.workspace .workSheet,.journal article,.workspace .doc .papertext article{display:flex;flex-direction:column;align-items:stretch;position:relative;min-width:0;gap:12px;overflow-wrap:anywhere;padding:24px;background:#fffef5;border:1px solid #e5e2d5;border-radius:3px 2px 14px 1px;box-shadow:0 2px 1px #38436921,1px 6px 10px #34312512;line-height:1.55;max-width:600px}
+.workSheet .top{flex-wrap:wrap;font-size:13px}
+.workSheet strong{display:block;font-size:23px}
+.workSheet>span{font-size:15px;color:#38485b}
+.workSheet p{font-size:14px;line-height:25px;margin:0 0 10px;color:#2a3a51;background:linear-gradient(transparent 24px,#d5e3ee 24px) 0 0/100% 25px}
+.workSheet p b{margin-right:7px;color:#172541}
+.workSheet>small{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:auto;font-size:12px;color:#44546c}
+.workSheet em{margin-left:auto;font:16px "Architects Daughter","Segoe Print",cursive}
+.workspace .workSheet:nth-child(3n+2),.journal article:nth-child(2n){background:#fcfdff}
+.workSheet:before,.journal article:after{content:'';position:absolute;top:-7px;left:calc(50% - 34px);width:68px;height:15px;background:#e5dcb897;transform:rotate(-3deg)}
+.workSheet:nth-child(even):before{left:25%;transform:rotate(4deg)}
+.workspace button.workSheet:hover{color:#131f30;box-shadow:0 0 0 1.5px #7266ba,0 7px 12px #22243017}
+.journal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px;padding-top:8px;align-items:start}
+.journal article,.workspace .doc .papertext article{max-width:none;margin:0!important;gap:6px}
+.workspace .doc .papertext article{margin-bottom:24px!important}
+.journal .row,.doc article .row{margin:0;gap:11px;font:21px/1.35 "Architects Daughter","Segoe Print",cursive}
+.journal label,.journal small{color:#4c596d;overflow-wrap:anywhere}
+.journal article p{font-size:15px;line-height:26px;color:#26354c;background:linear-gradient(transparent 25px,#d7e3f0 25px) 0 0/100% 26px}
+.journal summary{color:#263651}
+.workspace .doc .papertext{background:#fffef9f5;padding:26px clamp(20px,4vw,54px);box-shadow:0 2px 4px #1327401c,1px 7px 0 #f4f2e9,1px 8px 2px #192f501b}
+@media(min-width:1450px){.workspace .notebook{padding-top:42px}}
+
+.overview .adaptive .donut{position:relative;background:none}
+.overview .donut svg{position:absolute;inset:0;width:100%;height:100%}
+.overview .donut div{font:15px "Architects Daughter",'Segoe Print',cursive;color:#202f4c;background:none}
+.overview .donut strong{font-size:30px;font-weight:500}
+.overview .adaptive .stats button i,.overview .bars button div{border:1px solid #475261;border-radius:10% 3% 6% 4% / 34% 20% 32% 22%;background:#f9f9f6;transform:rotate(-.65deg)}
+.overview .adaptive .stats button i{height:12px;flex:none;transform:rotate(-4deg)}
+.overview .bars button:nth-child(even) div{transform:rotate(.6deg)}
+.overview .bars button i,.overview .stats button i{height:9px;position:relative}
+.overview .bars button i:after,.overview .stats button i:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(126deg,#192b4659 0 1px,transparent 1px 4px)}
+.overview .adaptive .bars b,.overview .adaptive .stats b{font:16px/1 "Architects Daughter","Segoe Print",cursive}
+.overview .adaptive :is(.briefRows>div,section,.checkpoints){background:#fffefaf5;border:1.4px solid #7a8290;box-shadow:2px 3px 0 #2d334813;border-radius:22px 8px 17px 9px / 8px 14px 8px 20px}
+.overview .adaptive .briefRows>div{padding-top:12px}
+.overview .adaptive .briefRows>div:nth-child(2){border-radius:7px 13px 10px 18px / 15px 6px 14px 7px}
+.overview .adaptive h3{font-size:22px;margin:5px 0 12px;letter-spacing:0}
+.overview .briefRows>div>small{display:block;margin:0 0 10px;color:#475266;font-size:13px}
+.overview .adaptive .checkpoints strong{font:18px/1.25 "Architects Daughter","Segoe Print",cursive}
+.overview .checkpoints>div:first-child small,.overview .adaptive h3:before{color:#122035}
+.overview .checkpoints>div:first-child small{width:max-content;padding:3px 7px;background:#ffeb98;transform:rotate(-1.3deg)}
+.overview .adaptive .briefRows button span{gap:4px}
+.overview .adaptive .briefRows button{margin-block:6px}
+.overview .adaptive .briefRows h3{width:fit-content;background:linear-gradient(transparent 67%,#b4e4dc 67% 93%,transparent 93%)}
+.overview .adaptive .briefRows>div:nth-child(2) h3{background:linear-gradient(transparent 67%,#ffe1b9 67% 93%,transparent 93%)}
+.overview .adaptive .reportTitle button:hover{background:#eae8ff}
+.overview .adaptive .checkpoints svg{width:36px;height:24px;right:-34px;top:38%}
+.overview .adaptive .reportTitle>div:nth-child(2){background:#fffefada}
+
+.workspace article .row>svg{margin-left:0}
+.workspace .overview .donut>div{gap:2px;line-height:1.08}
+.workspace .overview .donut>div strong{line-height:1.1}
+.workspace .surface:not(.editing) .App-menu,.workspace .surface:not(.editing) .mobile-misc-tools-container,.workspace .surface:not(.editing) .App-bottom-bar,.workspace .surface:not(.editing) .layer-ui__wrapper__footer{display:none!important}
+.workspace .notebook .workSheet:hover{transform:translateY(-1px)}
+.workspace .notebook .workSheet{transition:transform .16s ease,box-shadow .16s ease}
+
+.workspace{background-image:radial-gradient(rgb(57 71 89 / var(--coarse,.37)) 1.12px,transparent 1.58px),radial-gradient(rgb(57 71 89 / var(--fine,0)) 1.12px,transparent 1.58px);background-size:var(--grid-size,21px 21px);background-position:var(--paper-origin,0 0)}
+.workspace .surface{background:transparent!important}
+.workspace .surface:not(.editing) .Island:has(.main-menu-trigger){display:none!important}
+.workspace .surface:not(.editing) .App-menu_top,.workspace .surface:not(.editing) .App-menu_bottom,.workspace .surface:not(.editing) .App-toolbar-content,.workspace .surface:not(.editing) .App-menu__left,.workspace .surface:not(.editing) .App-menu__right{display:none!important}
+
+.workspace .peek.held .noteBody h3{display:inline;background:linear-gradient(transparent 90%,color-mix(in srgb,var(--pen) 30%,transparent) 90%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.workspace .peek.held .noteBody{padding-top:9px}
+.workspace .peek.held .noteBody h3+p{margin-top:14px}
+
+.workspace .overview .adaptive aside{display:flex;flex-direction:column;gap:15px}
+.workspace .overview .adaptive aside section{margin:0}
+.overview .adaptive .bars{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.overview .grid.adaptive{--items:4;--row:51px;--extent:calc(var(--items)*var(--row));grid-template-rows:auto auto 1fr auto}
+@media(min-height:900px) and (min-width:1250px),(min-height:970px){.overview .grid.adaptive{--items:5}}
+@media(max-height:800px){.overview .grid.adaptive{--items:3;--row:49px}}
+.overview .adaptive .briefRows>div{max-height:none;scrollbar-width:thin}
+.overview .adaptive .briefRows{max-height:440px}
+.overview .recent{padding:10px 17px 13px}
+.overview .recent .top{margin-bottom:5px}
+.overview .recent :is(.past,.revisionPeek){height:var(--extent);max-height:var(--extent);min-height:0}
+.overview .past{scrollbar-gutter:stable;overscroll-behavior:contain;scroll-snap-type:y proximity;padding-right:16px}
+.workspace :is(.past,.revisionBody,.noteBody,.briefRows>div){scrollbar-color:#8584ae #f1f0ec;scrollbar-width:thin}
+@supports selector(::-webkit-scrollbar){
+.workspace :is(.past,.revisionBody,.noteBody,.briefRows>div){scrollbar-color:auto;scrollbar-width:auto}
+.workspace :is(.past,.revisionBody,.noteBody,.briefRows>div)::-webkit-scrollbar{width:10px}
+.workspace :is(.past,.revisionBody,.noteBody,.briefRows>div)::-webkit-scrollbar-track{background:#efeee9;border-radius:10px}
+.workspace :is(.past,.revisionBody,.noteBody,.briefRows>div)::-webkit-scrollbar-thumb{border:2px solid #efeee9;border-radius:10px;background:#8987aa}
+.workspace :is(.past,.revisionBody,.noteBody,.briefRows>div)::-webkit-scrollbar-thumb:hover{background:#5b5491}
+}
+.overview .activity{grid-template-columns:minmax(0,1fr) 108px;align-items:center;gap:12px;height:var(--row);padding:0;scroll-snap-align:start}
+.workspace .activity .changeSummary{display:grid;min-width:0;gap:3px;padding:4px;font-size:14px;font-weight:500}
+.changeSummary span,.changeSummary small,.revisionPeek strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.changeSummary small,.revisionBody small{font-size:12px;color:#475670;font-weight:440}
+.workspace .activity .markRead{font-size:13px;font-weight:570;justify-content:center;gap:6px;min-height:32px;border:1px solid #9597a5;color:#1d273d;background:white;border-radius:9px 6px 10px 7px / 6px 10px 5px 8px}
+.workspace .activity .markRead:hover,.workspace .revisionPeek button:hover{background:#e9e9fb}
+.workspace .activity .markRead[aria-pressed=true]{background:#f2f1ed;border-color:transparent}
+.revisionPeek{display:grid;grid-template-rows:auto 1fr auto;gap:8px}
+.revisionPeek .flex{justify-content:space-between}
+.revisionPeek button{white-space:nowrap;flex-shrink:0;font-size:13px;gap:4px;padding:6px 8px;border:1px solid #d5d5d4}
+.revisionPeek button:disabled{opacity:.45;cursor:default}
+.revisionPeek select{font:inherit;min-width:0;flex:1;padding:5px;border-radius:6px;border:1px solid #c7cad3;background:white;color:#21293c}
+.revisionBody{overflow:auto;padding:6px 10px}
+.revisionBody p{font-size:15px;line-height:25px;color:#23334a;overflow-wrap:anywhere;background:linear-gradient(transparent 24px,#c6d6e6 24px) 0 0/100% 25px}
+

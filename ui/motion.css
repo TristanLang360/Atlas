@@ -1,0 +1,36 @@
+/* Small, responsive motion without moving the board or changing layout dimensions. */
+@media (prefers-reduced-motion: no-preference){
+ .shell{--motion-fast:150ms;--motion-ease:cubic-bezier(.2,.75,.25,1)}
+ .shell button,.atlasSheet button,.commandPalette button{transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease,box-shadow 180ms ease,transform 150ms cubic-bezier(.2,.75,.25,1)}
+ .shell :is(nav,.mapbar,header) button:not(:disabled):active{transform:scale(.96)}
+ .shell>nav button.current{transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease}
+ .workspace>header .windowControls button svg,.workspace>header .commandTrigger svg{transition:transform 170ms cubic-bezier(.2,.75,.25,1)}
+ .workspace>header .windowControls button:not(:disabled):hover svg{transform:translateY(-1px)}
+ .workspace>header .windowControls button:not(:disabled):active svg{transform:scale(.87)}
+ .workspace>header .commandTrigger:hover svg{transform:scale(1.08)}
+ .workspace>header .pinToggle::before{transition:opacity 170ms ease,transform 260ms cubic-bezier(.18,.95,.26,1.3),background-color 150ms ease}
+ .workspace>header .pinToggle svg{transition:transform 280ms cubic-bezier(.18,.95,.26,1.3)}
+ .workspace>header .pinToggle:not(.isPinned):hover svg{transform:rotate(-16deg) scale(1.08)}
+ .workspace>header .pinToggle.isPinned:hover svg{transform:rotate(8deg)}
+ .sidebarUtilities .pickerButton svg:last-child{transition:transform 180ms ease}
+ .sidebarUtilities .pickerButton[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+ .atlasSheet[open]{animation:atlasPopoverIn 190ms cubic-bezier(.16,.85,.24,1) both;transform-origin:center top}
+ .atlasSheet[open]::backdrop,.commandPalette[open]::backdrop{animation:atlasShadeIn 180ms ease both}
+ .commandPalette[open]{animation:atlasCommandIn 220ms cubic-bezier(.16,.85,.24,1) both}
+ .workspace main.notebook :is(.workSheets,.journal),.workspace main.doc>.papertext{animation:atlasContentIn 200ms ease-out both}
+ .workspace .peek{animation:atlasContentIn 140ms ease-out both}
+ @keyframes atlasPopoverIn{from{opacity:0;transform:translateY(-5px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+ @keyframes atlasCommandIn{from{opacity:0;scale:.965;translate:0 -8px}to{opacity:1;scale:1;translate:0 0}}
+ @keyframes atlasShadeIn{from{opacity:0}to{opacity:1}}
+ @keyframes atlasContentIn{from{opacity:.72}to{opacity:1}}
+}
+.projectLoading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100dvh;background:#faf9f4;color:#536071}
+.projectLoading>div:first-child{display:flex;align-items:center;gap:9px;font-size:13px}.projectLoading>div:first-child img{object-fit:contain}.projectLoading .pickerButton{font-size:12px;border:1px solid #d1d5d5;background:#fffefa;padding:7px 11px}
+@media(prefers-reduced-motion:no-preference){
+ .atlasProjectLeaving .shell{pointer-events:none}
+ .atlasProjectLeaving .shell .departmentList,.atlasProjectLeaving .shell .workspace>:not(header){animation:atlasProjectOut 145ms ease both}
+ .atlasProjectEntering .shell .departmentList,.atlasProjectEntering .shell .workspace>:not(header){animation:atlasProjectIn 300ms cubic-bezier(.18,.8,.22,1) both}
+ .projectLoading>div,.projectLoading>.pickerButton{animation:atlasProjectIn 200ms 150ms ease both}
+ @keyframes atlasProjectOut{from{opacity:1}to{opacity:.68}}
+ @keyframes atlasProjectIn{from{opacity:.68}to{opacity:1}}
+}

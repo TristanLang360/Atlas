@@ -1,0 +1,82 @@
+/* Paper, ink and a single selection colour shared across the app. */
+.shell{--paper:#fffefb;--ink:#20293c;--quiet:#566076;--line:#dedfdc;--lilac:#e6e4ff;--pen:#5148b5;color:var(--ink)}
+.shell>nav{background:#f5f5f1;color:#313a4c;box-shadow:1px 0 0 #1b213213;z-index:10;gap:5px;padding-block:12px}
+.shell>nav button{border-radius:9px;padding:10px 9px;font-size:13.5px;letter-spacing:-.015em;gap:10px}
+.shell>nav button svg{stroke-width:1.8;color:#505b70}
+.shell>nav button:hover,.workspace>header button:hover,.workspace .mapbar button:hover{background:#e8e9e6;color:#151c2a}
+.shell>nav button.current,.workspace .mapbar button.pinned,.workspace .mapbar button.pinned:hover,.workspace>header .pinned{background:var(--lilac);color:#141829;font-weight:650;border-color:transparent}
+.shell>nav button.current svg,.shell .logo svg,.workspace .mapbar button.pinned svg{color:var(--pen)}
+.shell>nav button small{font-variant-numeric:tabular-nums;color:var(--quiet);font-size:12px}
+.shell .logo{height:36px;margin:0 7px 16px;color:#212741;font:27px/1 "Architects Daughter",'Segoe Print',cursive;letter-spacing:-1px}
+.shell .logo svg{width:27px;stroke-width:2.1}
+.shell nav label{font-size:11px;color:var(--quiet);letter-spacing:.11em;margin:19px 10px 8px}
+.shell nav footer{color:var(--quiet);padding:0}
+.shell nav footer button{width:100%;font-size:12px}
+.mini nav :is(.logo,button){justify-content:center;margin-inline:0}
+@media(max-width:1130px){.shell>nav :is(.logo,button){justify-content:center;margin-inline:0}}
+.workspace>header,.workspace .mapbar,.workspace .keyStrip,.workspace .feed{background:var(--paper);color:var(--ink);border:none}
+.workspace>header{padding:0 clamp(10px,1.4vw,26px);gap:6px;height:60px;min-height:60px}
+.workspace>header .project,.workspace>header .search{border:1px solid var(--line);background:#fff;border-radius:9px;height:36px}
+.workspace>header .project{cursor:pointer;padding-inline:10px;margin-left:6px;font-size:14px;font-weight:600}
+.workspace>header .search:focus-within{outline:2px solid #9992ed}
+.workspace>header .search kbd{color:#545c70;background:#f6f6f4;border-color:#e2e3df}
+.workspace>header b{font-size:15px;letter-spacing:-.02em;font-weight:600}
+.workspace>header .crumb{color:#84899a}
+.workspace .live{color:#354252;gap:6px}
+.workspace .live svg{color:#217056}.workspace .live.off svg{color:#a63c2d}
+.workspace .mapbar{padding:5px clamp(10px,1.4vw,26px) 9px;gap:6px;font-size:14px;box-shadow:0 1px 0 #222e4310}
+.workspace .mapbar>button{min-height:35px;border-radius:9px;padding:7px 10px;gap:7px;font-weight:520}
+.workspace .mapbar button.editToggle{background:#242939;color:white;padding-inline:14px}
+.workspace .mapbar button.editToggle:hover{background:#383c54}
+.workspace .keyStrip{background:#f8f8f5;color:#4b5263;gap:10px clamp(15px,1.34vw,30px);padding:10px 12px;box-shadow:0 2px 5px #23242f0d}
+.workspace .keyStrip b{font-weight:630}
+.workspace .feed{box-shadow:0 -1px 0 #e4e4df;color:#485365}
+.workspace .surface{background-image:radial-gradient(rgb(57 71 89 / var(--coarse,.37)) 1.12px,transparent 1.58px),radial-gradient(rgb(57 71 89 / var(--fine,0)) 1.12px,transparent 1.58px)!important;background-size:var(--grid-size,21px 21px)!important;background-position:var(--grid-origin,0 0)!important}
+.workspace .peek{padding:19px 22px 18px;scrollbar-width:thin}
+.workspace .peek .top{gap:9px;font-size:13px;color:#414b5e}
+.workspace .peek .top small{order:0;flex:1;min-width:130px;font-size:13px}
+.workspace .peek h3{font-size:clamp(22px,1.55vw,27px);line-height:1.3;margin:20px 0 14px}
+.workspace .peek p{--rule:27px;font-size:15px;margin:0 0 12px;overflow-wrap:anywhere}
+.workspace .peek p b{font-weight:680;color:#131e31}
+.workspace .peek .noteActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.workspace .noteActions button,.workspace .nodeMenu button[aria-label^="Copy"]{display:flex;justify-content:center;align-items:center;border:1px solid #d5d7d9;background:white;color:#20273b;font:550 13px 'Inter Variable',sans-serif;min-height:37px;border-radius:8px;gap:7px;padding:7px 4px}
+.workspace .noteActions button:hover,.workspace .nodeMenu button[aria-label^="Copy"]:hover{background:var(--lilac)}
+.noteActions button:last-child:nth-child(odd){grid-column:1/-1}
+.nodeMenu button:last-child{margin-top:6px}
+.workspace .doc .papertext>h3,.workspace .doc .papertext>.top h3{font-size:clamp(24px,1.65vw,30px);letter-spacing:-.01em;line-height:1.35}
+.workspace .doc .papertext>h3{margin:38px 0 12px}
+.workspace .doc .papertext>p{max-width:65ch;line-height:1.72;color:#394760}
+.workspace .doc .reason{border-radius:10px;padding:16px 22px}
+.workspace .doc .papertext .flow{margin-top:48px}
+.workspace .doc .branch label{margin-bottom:13px}
+.workspace main:not(.overview) article{margin-block:16px}
+.workspace main:not(.overview) article label{margin-bottom:8px}
+@media(min-width:1450px) and (min-height:900px){.shell>nav{width:240px;gap:7px}.shell>nav button,.workspace .mapbar{font-size:14.5px}.shell.mini>nav{width:66px}.workspace .keyStrip{font-size:13px}}
+@media(max-width:980px){.workspace .mapbar>button{padding:6px 7px;font-size:13px}.workspace .mapbar{gap:3px}.workspace>header .search input{width:clamp(95px,22vw,222px)}}
+@media(max-width:750px){.workspace>header :is(.crumb,b,kbd){display:none}.workspace>header{gap:2px}.workspace .keyStrip{gap:6px 12px}}
+@media(max-height:790px){.shell>nav{gap:2px}.shell>nav button{padding-block:8px}.workspace>header{height:49px;min-height:49px}.workspace .keyStrip{padding-block:6px}}
+.surface[data-pan] *{cursor:grabbing!important}
+.noteLayer,.tether{position:absolute;inset:0;width:100%;overflow:hidden;pointer-events:none;z-index:10}
+.tether{height:100%;z-index:0}
+.workspace .peek{display:flex;flex-direction:column;background:#fffef7;border-radius:2px;padding:20px 19px 14px;overflow:hidden;box-shadow:1px 2px 1px #b5b8b8,2px 4px 0 #fdfcf7,2px 6px 1px #c1c3c4,0 10px 24px #282d4426;border:1px solid #deded4;isolation:isolate}
+.workspace .peek:before{content:'';position:absolute;top:3px;left:10px;right:10px;height:10px;background:radial-gradient(ellipse 3.6px 3px at 50% 50%,#bbbebd 60%,#d6d7ce 93%,transparent 100%) 0 0/19px 10px repeat-x}
+.workspace .peek.held{max-height:var(--note-limit,calc(100% - 20px));width:min(410px,calc(100% - 20px));pointer-events:auto}
+.peek>.top,.noteActions{flex:none}
+.workspace .peek.held>.top{cursor:grab;user-select:none;touch-action:none;gap:7px}
+.workspace .peek.held>.top:active{cursor:grabbing}
+.workspace .peek.held>.top svg:first-child{color:var(--pen)}
+.workspace .peek.held>.top button{margin-left:auto;cursor:pointer;color:#19283f}
+.workspace .peek.held>.top small{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noteBody{overflow:auto;min-height:0;scrollbar-width:thin;overscroll-behavior:contain;overflow-wrap:anywhere;padding-right:6px}
+.workspace .peek .noteBody h3{margin:13px 0 12px}
+.workspace .peek .noteBody p{margin-bottom:9px;--rule:26px;background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#bdd2e7 0)}
+.workspace .peek .noteActions{margin-top:10px;gap:7px 10px}
+.workspace .noteActions button,.workspace .nodeMenu button[aria-label^="Copy"],.overview .reportTitle button{font:16px/1.15 "Architects Daughter","Segoe Print",cursive;background:#fffef8;border:1.5px solid #46536b;color:#152239;border-radius:6px 12px 7px 10px / 9px 6px 9px 5px;box-shadow:1px 1.5px 0 #4557714a}
+.workspace .noteActions button:nth-child(2n){border-radius:11px 5px 12px 7px / 7px 8px 6px 8px}
+.workspace .noteActions button code{font:600 13px 'Inter Variable',sans-serif}
+.noteActions button svg{stroke-width:1.8}
+@media(max-height:770px){.workspace .peek{padding:16px 16px 10px}.workspace .peek .noteBody p{font-size:14px;--rule:23px}.workspace .peek .noteBody h3{font-size:21px;margin:9px 0}.workspace .noteActions button{min-height:32px;padding:4px}}
+.notePlane .passNote{transform:rotate(var(--tilt));filter:none;background:linear-gradient(160deg,hsl(var(--shade) 96% 82%),hsl(var(--shade) 94% 85%) 54%,hsl(var(--shade) 95% 76%));border-radius:calc(2px * var(--note-scale)) 0 calc(23px * var(--note-scale)) calc(2px * var(--note-scale));box-shadow:0 calc(2px * var(--note-scale)) calc(3px * var(--note-scale)) #654f192a,calc(4px * var(--note-scale)) calc(8px * var(--note-scale)) calc(11px * var(--note-scale)) calc(-6px * var(--note-scale)) #573a145e}
+.notePlane .passNote:before{left:var(--tape);top:calc(-9px * var(--note-scale));width:calc(102px * var(--note-scale));height:calc(23px * var(--note-scale));transform:rotate(var(--tapeTilt))}
+.notePlane .passNote:after{width:var(--fold);height:var(--fold);border-radius:calc(22px * var(--note-scale)) 0 calc(22px * var(--note-scale)) 0}
+

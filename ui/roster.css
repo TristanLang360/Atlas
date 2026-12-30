@@ -1,0 +1,55 @@
+
+.teamSummary{white-space:nowrap;min-width:0;gap:6px;font-size:13px;margin-inline:5px;max-width:280px}
+.teamSummary strong{overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.teamSummary span,.member small,.member time{font-size:12px;color:#4b5b72}
+.teamSummary span{font-variant-numeric:tabular-nums}
+.teamSheet{width:min(436px,calc(100vw - 30px));gap:10px}
+.rosterList{overflow:auto;max-height:56vh}
+.member{padding:10px 4px}
+.member+.member{margin-top:9px}
+.lineup{display:flex;gap:8px;align-items:center}
+.lineup time,.lineup small:last-child{margin-left:auto;white-space:nowrap}
+.lineup strong{overflow-wrap:anywhere}
+.memberTitle{font-weight:600;line-height:1.4;padding:3px 0;margin-top:11px}
+.member p{color:#394a61;overflow-wrap:anywhere;margin:3px 0 13px}
+.member .locate{padding:7px 11px;border:1px solid #b8c3ce;font-weight:550;font-size:13px}
+.teamSheet>small{color:#516178}
+.workspace .overview .adaptive button.workNow{display:grid;grid-template-columns:auto auto 1fr auto;gap:4px 8px;align-items:center;width:100%;padding:9px 12px;background:#f0f4f7;color:#1d2c44;border-radius:8px;margin:4px 0 7px;font-size:14px}
+.workspace .overview .adaptive button.workNow:hover{background:#e3edf2}
+.workNow>small{font:12px 'Inter Variable',sans-serif;justify-self:end}
+.workNow>span{grid-column:1/-1;grid-row:2;font:13px/1.45 'Inter Variable',sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;min-width:0}
+.workNow svg:last-child{grid-row:1;grid-column:4}
+.workNow small+small,.workNow span+small{grid-column:4;grid-row:2}
+.workNow:has(span+small) span{grid-column:1/4}
+.actorMarks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.actorMarks>div{position:absolute}
+.actorMarks>div>svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+.actorMarks>div>svg>*{vector-effect:non-scaling-stroke}
+.actorMarks b{position:absolute;top:-11px;right:12px;white-space:nowrap;background:#fffefa;padding:1px 7px;font:600 12px/18px 'Inter Variable',sans-serif}
+.actorMarks b svg{vertical-align:middle;margin-right:5px}
+@media(prefers-reduced-motion:no-preference){.actorMarks path{stroke-dasharray:1200;animation:penIn .45s ease-out}@keyframes penIn{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}}
+@media(max-width:1450px){.teamSummary strong{display:none}.workspace>header .search input{width:clamp(106px,14vw,220px)}}
+@media(max-width:1100px){.teamSummary span,.teamSummary svg:last-child{display:none}.workspace>header .search kbd{display:none}}
+.workNotes{display:grid;gap:8px;max-height:345px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.workNotes details{background:#f4f6f7;padding:11px 15px;border-radius:7px}
+.workNotes summary{cursor:pointer;line-height:1.5;font-size:15px}
+.workNotes summary small{font-size:12px;display:block;color:#43526a;margin:2px 0 4px}
+.workNotes summary strong{font-weight:570}
+.workNotes small{overflow-wrap:anywhere;font-size:13px}
+.workNotes time{color:#53627a;font-size:12px;float:right}
+.workNotes p{margin-bottom:8px}
+
+
+.actorMarks .compactBadge b{right:3px;top:-10px;padding:1px 3px;display:flex;align-items:center;justify-content:center;border-radius:4px;box-shadow:0 1px 3px #15263822}
+.actorMarks .compactBadge b span{display:none}
+.actorMarks .compactBadge b :is(svg,img){margin:0;width:15px;height:15px;flex-shrink:0}
+
+.assistingAgents{display:inline-flex;align-items:center;gap:3px;margin-left:7px;color:#546176}.assistingAgents small{font-size:11px}
+
+.completionBadge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;vertical-align:middle;margin-left:3px}.completionBadge :is(img,svg){display:block;flex-shrink:0;object-fit:contain}.acceptedBy{font-size:12px;color:#546176;white-space:normal}.completionMarks{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}.completionMarks>div{position:absolute;display:grid;place-items:center;width:calc(var(--completion-size) + 3px);height:calc(var(--completion-size) + 3px);border-radius:4px;background:#fffefa;box-shadow:0 1px 3px #15263825}.completionMarks .completionBadge{margin:0}.completionMarks .completionBadge :is(img,svg){width:var(--completion-size);height:var(--completion-size)}.completionMarks>div[hidden]{display:none}
+
+.actorMarks .compactBadge b{background:transparent;box-shadow:none;padding:0;top:-12px;right:3px}.actorMarks .compactBadge b :is(svg,img){width:19px;height:19px}.completionMarks>div{background:transparent;box-shadow:none;border-radius:0}.completionBadge{background:transparent}.completionBadge .agentIcon{background:transparent}
+
+/* The board owns scale. Avoid oversized badges when the scene is zoomed out. */
+.tagInk .completionBadge{margin:0}.completionMarks>div{width:var(--completion-size);height:var(--completion-size);padding:0}.actorMarks>div>svg{stroke-width:var(--actor-stroke,2.1px)}.actorMarks .compactBadge b{top:calc(var(--actor-size,19px)*-.5);right:calc(var(--actor-size,19px)*.12)}.actorMarks .compactBadge b :is(svg,img){width:var(--actor-size,19px);height:var(--actor-size,19px)}
+.completionMarks .completionBadge,.actorMarks .inlineActor b{width:var(--completion-size,var(--actor-size));height:var(--completion-size,var(--actor-size));min-width:0;line-height:0;padding:0;overflow:visible}

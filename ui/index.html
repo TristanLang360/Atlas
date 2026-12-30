@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+ html,body{margin:0;min-height:100%;background:#faf9f4}
+ #atlasStartup{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:#faf9f4;color:#273548;font-family:'Inter Variable','Segoe UI',sans-serif;isolation:isolate;transition:opacity .2s ease;overflow:hidden}
+ #atlasStartup::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#b8bbad 1px,transparent 1.4px) 0 0/23px 23px;opacity:.32;mask-image:radial-gradient(ellipse at center,transparent 0 14%,#000 54%)}
+ .startupLockup{display:grid;justify-items:center;gap:14px;text-align:center;width:260px;padding-bottom:18px}
+ .startupRibbon{position:relative;width:96px;height:96px;filter:drop-shadow(0 6px 13px #754b4220)}
+ .startupRibbon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%}
+ .startupRibbon img:nth-child(1){clip-path:polygon(0 0,100% 0,100% 38%,0 73%);animation:atlasRibbonTop .54s .04s cubic-bezier(.16,.83,.2,1) both}
+ .startupRibbon img:nth-child(2){clip-path:polygon(0 69%,100% 34%,100% 69%,0 100%);animation:atlasRibbonMiddle .54s .15s cubic-bezier(.16,.83,.2,1) both}
+ .startupRibbon img:nth-child(3){clip-path:polygon(0 94%,100% 65%,100% 100%,0 100%);animation:atlasRibbonBottom .54s .25s cubic-bezier(.16,.83,.2,1) both}
+ .startupWord{font-size:37px;line-height:1.15;font-weight:660;letter-spacing:-1.6px;animation:atlasStartupWord .48s .27s cubic-bezier(.2,.8,.3,1) both}
+ .startupProgress{position:relative;height:3px;width:76px;background:#e2e5de;border-radius:8px;overflow:hidden;margin-top:0}
+ .startupProgress::before{content:'';display:block;width:100%;height:100%;border-radius:8px;background:linear-gradient(90deg,#eea13d,#df6c52,#803f72);transform-origin:left;animation:atlasStartupProgress .8s .1s ease-out both}
+ .startupStatus{font-size:11px;color:#657182;letter-spacing:.2px;animation:atlasStartupWord .35s .35s ease both}
+ .startupRecovery{display:none;border:1px solid #caced0;border-radius:6px;background:#fffefa;color:#344656;font:500 12px 'Segoe UI',sans-serif;cursor:pointer;padding:8px 12px}
+ #atlasStartup[data-waiting] .startupRecovery{display:block}
+ #atlasStartup[data-ready]{opacity:0;pointer-events:none}
+ html[data-atlas-boot="native"] #atlasStartup{display:none}
+ html[data-atlas-boot="return"] #atlasStartup::before{display:none}
+ html[data-atlas-boot="return"] .startupLockup{gap:8px}
+ html[data-atlas-boot="return"] .startupRibbon{width:32px;height:32px}
+ html[data-atlas-boot="return"] .startupWord{font-size:16px;letter-spacing:-.2px}
+ html[data-atlas-boot="return"] .startupProgress{display:none}
+ html[data-atlas-boot="return"] #atlasStartup *{animation:none}
+ @keyframes atlasRibbonTop{from{opacity:0;transform:translate(8px,-10px) rotate(5deg)}to{opacity:1;transform:none}}
+ @keyframes atlasRibbonMiddle{from{opacity:0;transform:translate(-12px,5px) rotate(-5deg)}to{opacity:1;transform:none}}
+ @keyframes atlasRibbonBottom{from{opacity:0;transform:translate(8px,10px) rotate(6deg)}to{opacity:1;transform:none}}
+ @keyframes atlasStartupWord{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+ @keyframes atlasStartupProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @media(prefers-reduced-motion:reduce){#atlasStartup,#atlasStartup *{animation:none!important;transition:none!important} .startupProgress::before{animation:none}}
+</style>
+<script>
+ window.name='Atlas';
+ let atlasReturning=false;
+ try{atlasReturning=sessionStorage.getItem('atlas.startup.complete')==='1'}catch{}
+ const atlasNative=!!window.chrome?.webview;
+ window.atlasStartup={cold:!atlasNative&&!atlasReturning,native:atlasNative,started:performance.now()};
+ document.documentElement.dataset.atlasBoot=atlasNative?'native':atlasReturning?'return':'cold';
+</script>
+<link rel="stylesheet" href="/main.css">
+</head>
+<body>
+<div id="root"></div>
+<div id="atlasStartup" role="status" aria-label="Starting Atlas">
+ <div class="startupLockup"><span class="startupRibbon" aria-hidden="true"><img src="/favicon.ico" alt=""><img src="/favicon.ico" alt=""><img src="/favicon.ico" alt=""></span><strong class="startupWord">Atlas</strong><span class="startupProgress" aria-hidden="true"></span><span class="startupStatus">Opening workspace…</span><button class="startupRecovery" type="button" onclick="document.getElementById('atlasStartup').remove()">Choose project</button></div>
+</div>
+<script>
+ const atlasStartupWait=setTimeout(()=>{
+  const splash=document.getElementById('atlasStartup');if(!splash||splash.hasAttribute('data-ready')||window.atlasStartup.native)return;
+  splash.dataset.waiting='';splash.querySelector('.startupStatus').textContent='Waiting for the workspace…';
+ },6000);
+ window.atlasStartup.waitTimer=atlasStartupWait;
+</script>
+<script type="module" src="/main.js"></script>
+<script>
+ let version;setInterval(async()=>{try{let r=await fetch('/version');if(!r.ok)return;let v=await r.text();if(version&&v!==version){if(!window.atlasEditing)location.reload()}else version=v}catch{}},2000)
+</script>
+</body>
+</html>

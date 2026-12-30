@@ -1,0 +1,63 @@
+.journalTools,.journalTools>div,.sessionMeta,.logKind,.byline,.readerAgent,.readerNav,.eventKind,.eventKind i,.readChanges{display:flex;align-items:center;gap:9px;min-width:0}
+.journalTools{flex-wrap:wrap;margin:16px auto 12px;padding:8px 0;background:transparent}
+.journalTools>div,.journalTools .pickerButton,.extraFilters{font:500 14px 'Inter Variable',sans-serif;min-height:39px;background:#fffefa;border:1px solid #c4c9d0;border-radius:8px;padding:6px 12px}
+.journalTools>div.filterBreak{flex-basis:100%;padding:0;min-height:0;border:none}
+.journalTools>div:first-child{flex:1 1 265px;max-width:520px}
+.journalTools>div input{border:none;outline:none;min-width:0;background:transparent;font:inherit;color:inherit;flex:1;padding:1px}
+.journalTools>div:focus-within{outline:2px solid #417798}
+.journalTools .pickerButton span{max-width:145px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.matchCount,.sessionMeta,.sessionMeta time span,.sessionMeta small,.readerBody small,.logKind small{color:#50607a;font:500 13px/1.5 'Inter Variable',sans-serif}
+.matchCount{margin:8px auto 14px}
+.workspace .journal.sessions{align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,385px),1fr))}
+.workspace .journal article.logSheet{display:flex;flex-direction:column;gap:12px;padding:22px;min-width:0;box-shadow:0 2px 5px #1a273317}
+.sessionMeta{flex-wrap:wrap;gap:6px;font-variant-numeric:tabular-nums}
+.sessionMeta time{font-weight:650;color:#243753;font-size:14px}
+.sessionMeta time span{margin-left:8px}
+.sessionMeta small,.logKind small{margin-left:auto}
+.logKind small{font-family:monospace}
+.workspace .journal .logSheet .row{font-size:22px;line-height:1.32;justify-content:space-between;white-space:normal;width:100%;padding:1px 0;color:#18273e}
+.logSheet .row svg{flex:none}
+.workspace .journal .workPreview{padding:3px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;text-align:left;color:#22354b}
+.byline b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:620 15px/1.5 'Inter Variable',sans-serif}
+.eventKind{font:550 13px 'Inter Variable',sans-serif;color:#182334;gap:6px}
+.eventKind i{justify-content:center;width:22px;height:22px;border-radius:5px}
+.lines{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font:15px/26px 'Inter Variable',sans-serif;background:linear-gradient(transparent 25px,#d7e3f0 25px) 0 0/100% 26px}
+.plain .lines{background:none}
+.readChanges{font:550 13px/1.7 'Inter Variable',sans-serif;color:#325883;gap:4px}
+.recordReader .readerAgent,.readerNav{justify-content:space-between}
+.readerBody{min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;font-size:16px;line-height:1.6;padding-right:8px}
+.readerBody p{font-size:15px;margin:16px 0}
+.readerBody p b,.readerBody code,.readerBody small{display:block}
+.readerBody details{font-size:14px;margin-top:10px}
+.readerBody summary{cursor:pointer}
+.readerBody code{font-size:13px;margin:4px 0}
+.agentIcon{vertical-align:middle;flex:none;object-fit:contain}
+.actorMarks b,.workNow b{max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.workspace .overview .adaptive .briefRows button.workNow span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workspace .overview .adaptive .briefRows>div:has(.workNow) button:not(.workNow){padding-block:4px}
+
+
+
+/* Keep the project heading, controls and count outside the only results viewport. */
+.workspace main.notebook:has(>.historyScroll){
+ display:flex;flex-direction:column;overflow:clip;padding-bottom:0;min-height:0;
+}
+.workspace main.notebook:has(>.historyScroll)>*{
+ width:100%;max-width:2200px!important;margin-inline:auto;flex:none;
+}
+.workspace main.notebook:has(>.historyScroll)>.historyScroll{
+ flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;
+ scrollbar-gutter:stable;overflow-anchor:none;outline-offset:-2px;padding:0 8px 20px 0;
+}
+.workspace main.notebook .historyScroll>.sessions{
+ margin:0;padding:11px 4px 20px;zoom:var(--reading);gap:22px;align-items:stretch;
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,max(360px,calc((100% - 88px)/5))),1fr));
+}
+.workspace main.notebook .matchCount{margin:0 auto 8px}
+.workspace main.notebook .journalTools{margin:10px auto 6px}
+@media(max-height:650px){
+ .workspace main.notebook:has(>.historyScroll){padding-top:10px}
+ .workspace main.notebook:has(>.historyScroll)>h1{font-size:26px;margin-block:0}
+ .workspace main.notebook .journalTools{margin-block:3px;padding-block:3px;gap:5px;max-height:31vh;overflow-y:auto}
+ .workspace main.notebook .matchCount{margin-bottom:2px}
+}

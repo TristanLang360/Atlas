@@ -1,0 +1,29 @@
+.surface, .workspace main.doc{
+background-color:#fffefa!important;
+background-image:radial-gradient(#d5d6d5 .9px,transparent 1px)!important;
+background-size:19px 19px!important;
+}
+
+.keyStrip{display:flex;gap:9px 21px;align-items:center;justify-content:center;flex:none;flex-wrap:wrap;font-size:12px;padding:7px 12px;background:#fff;color:#455065;z-index:6}
+.keyStrip span{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.keyStrip b{color:#1a2438}
+.keyStrip svg{color:#15171d;padding:2px;border-radius:4px}
+.doc .papertext{margin-inline:auto;padding:0 12px}
+.doc .papertext>.flex,.doc .papertext>.top{justify-content:center;flex-wrap:wrap}
+.doc .papertext>h1,.doc .papertext>h3,.doc .papertext>p,.doc .papertext>code{text-align:center;margin-inline:auto}
+.doc .papertext>.top:first-child{justify-content:space-between}
+.doc .flow{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px auto 40px}
+.doc .branch{flex:1 1 0;max-width:330px;min-width:0;display:grid;gap:9px;position:relative}
+.doc .flow>svg{flex:none;color:#4a556b}
+.doc .branch label{text-align:center;position:absolute;bottom:100%;width:100%;margin-bottom:8px;font-size:12px}
+.doc .flow button,.workspace .doc .flow button:disabled{border:1px solid #ccd2d7;display:grid;gap:4px;padding:12px 14px;justify-items:center;text-align:center;justify-content:center;background:white;color:#18273d;box-shadow:1px 3px 0 #19244810}
+.doc .flow button strong{font-size:12px;letter-spacing:1px;color:#454f60}
+.workspace .doc .flow button:disabled,.workspace .peek{background:#fff1ab;border:1px solid #e7dcae;border-radius:3px;box-shadow:3px 4px 0 #26334116}
+.workspace .peek{background:#fff9db;color:#172536}
+.workspace .peek p,.workspace .peek small,.workspace .peek button{color:#1b293e}
+.doc .flow button:hover{border-color:#364ec4}
+.doc .papertext>p:has(+h3){max-width:66ch}
+.doc .papertext>.top:has(h3){margin-top:28px}
+.doc .papertext>.top h3{font-size:23px}
+@media(max-width:740px){.doc .flow{flex-direction:column;gap:30px}.doc .flow>svg{transform:rotate(90deg)}.doc .branch{width:100%}}
+

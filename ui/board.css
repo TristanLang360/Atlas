@@ -1,0 +1,89 @@
+.project{border:1px solid #d4dce8;border-radius:6px;padding:6px;background:white;color:#243a55;font:inherit;font-weight:650;max-width:140px}
+.canvasWrap{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}.mapbar,.feed{position:sticky;top:0;z-index:9;flex-shrink:0}.feed{top:auto;bottom:0;min-height:40px;margin-top:auto}.surface{flex:1 0 max(455px,calc(100% - 94px));overflow:hidden}.mapbar{gap:5px;padding:8px 11px}.mapbar button{white-space:nowrap}.mapbar select{max-width:180px}
+.book,.attention{background:white;border-radius:14px;padding:20px 28px;color:#1c324a;line-height:1.5}
+.book{width:min(1060px,97%);margin:12px auto 30px;flex-shrink:0;scroll-margin-top:75px}.book h2,.attention h3{margin:18px 0 12px}.book article{scroll-margin-top:79px;border-top:1px solid #d9e3ed;padding:5px 0}.book article article{margin-left:23px}
+.book .fold{width:100%;padding:12px;gap:15px;font-size:16px}.fold span:not(.pill){display:block;font-size:14px;color:#526580;margin-top:5px}.fold small:first-of-type{color:#4958b3;font-weight:700}.fold>*:last-child:not(b){margin-left:auto}.fold[aria-expanded=true]>svg{transform:rotate(90deg)}
+.taskNote,.assignment{padding:16px 23px;background:#f7faff;margin-bottom:15px;border-radius:9px}.assignment .pill{margin-right:15px}.book p,.attention p{font-size:15px;color:#344c65;max-width:85ch}.book code{display:block;overflow-wrap:anywhere;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:22px;padding:14px 0;color:#3e54b1}
+.attention{border:1px solid #e1e5ed;padding-top:2px}.attention details{border-top:1px solid #e2e7f0;padding:10px 0}.attention summary,.assignment summary{cursor:pointer;font-weight:550}.attention summary::marker{color:#697fb2}.attention h3:first-child{color:#ac432d}.attention .pill{float:right}.pill.human_review{color:#7438a0;background:#f7f0ff}
+@keyframes quietLabel{0%,80%{opacity:1}100%{opacity:0}}
+@media(max-width:1080px){.mapbar{font-size:13px}.mapbar select{max-width:138px}.mapbar button{gap:4px}header .search{min-width:50px}.project{max-width:100px}}
+
+
+main.overview{padding:12px;display:block;overflow:auto}
+.overview .grid.adaptive{display:grid;grid-template-columns:minmax(0,1fr) minmax(338px,34%);margin:0 auto;gap:23px}
+.overview .grid.adaptive aside{display:block;margin:0}
+.overview h1{font-size:32px}
+.overview .attention{margin-bottom:14px}
+.grid.adaptive .bars button,.grid.adaptive .stats button{padding-block:5px}
+.wheelHelp{font-size:12px;color:#50627d;margin-left:12px}
+@media(max-width:1320px){.wheelHelp{display:none}}
+.canvasWrap{overflow:hidden}.canvasWrap .surface{flex:1 1 auto;min-height:0}
+
+.pathBar,.nodeMenu{position:absolute;z-index:13;background:white;padding:6px 10px;border:1px solid #d3ddeb;border-radius:10px;box-shadow:0 4px 16px #233e5f20;font-size:13px}
+.pathBar{bottom:46px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:97%;white-space:nowrap}
+.pathBar b{max-width:29vw;overflow:hidden;text-overflow:ellipsis}
+.pathBar [aria-pressed=true]{background:#e6ebf5}.nodeMenu{width:224px}.nodeMenu button{width:100%;padding:8px}
+.peek.held{overflow:auto}.peek .flex{flex-wrap:wrap}
+
+
+.nodeMenu{width:min(284px,96%);max-height:calc(100% - 64px);overflow:auto;padding:7px;background:#fff;color:#152840}
+.nodeMenu strong{display:block;padding:9px;border-bottom:1px solid #e2e5ea}
+.nodeMenu button{min-height:37px;gap:12px;text-align:left}
+.nodeMenu button:hover,.pathBar button:hover,.pathBar [aria-pressed=true]{background:#f0f0ef;color:#162232}
+.nodeMenu button:last-child{border-top:1px solid #dedfe0}
+.nodeMenu button svg{color:#425970}
+.pathBar{overflow-x:auto}
+.hierarchyKey{width:17px;height:13px;display:inline-block;border-radius:3px;border:1px solid #87aaa2;flex:none}.hierarchyKey.mainKey{background:#b1d7c9}.hierarchyKey.subKey{background:#e9f0f0}
+.dependencyTitles .dependencyTitle{pointer-events:auto;cursor:pointer}.dependencyTitles .dependencyTitle:hover strong{color:#206b59}
+.dependencyTitles .distantTitle{gap:2px}.dependencyTitles .distantTitle strong{-webkit-line-clamp:2}.dependencyTitles .distantTitle .dependencyRule{height:2px}
+.dependencyFamilies{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}.workspace .dependencyFamily{position:absolute;pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:2px 7px;text-align:left;border:0;background:transparent;color:#172d48;overflow:hidden;border-radius:0;min-height:0;min-width:0;box-sizing:border-box}
+.workspace .dependencyFamily small{font-size:var(--family-meta);line-height:1.15;white-space:nowrap;color:#45576a}.workspace .dependencyFamily strong{font:600 var(--family-title)/1.16 "Architects Daughter",cursive;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.workspace .dependencyFamily:hover{background:#cde4da99}.workspace .dependencyFamily.compactFamily{padding:0 3px;justify-content:center}.workspace .dependencyFamily.compactFamily strong{font-family:Inter Variable,sans-serif;font-weight:600;font-size:var(--family-meta)}
+.shell.plain .dependencyFamily strong{font-family:Inter Variable,sans-serif}
+.pill[class]{color:#18273c;background:#fff;border:1px solid #dedfe0;border-radius:5px}
+article:before,.flow i,.live i{display:none}
+
+
+
+.stats button i{height:10px;width:12px;border-radius:1px}
+.workspace button:hover,.workspace .pinned,.workspace .flow button:disabled,.workspace .warn,.workspace .reason,.workspace .active:not(.pill),.workspace .review:not(.pill),.workspace .blocked:not(.pill),.workspace .done:not(.pill){background:#f0f0ed;color:#152337}
+.workspace .pinned{box-shadow:none;border:1px solid #b4b8bd;border-radius:7px;background:#f1f1ee;color:#151c24}
+.workspace .mapbar select,.workspace .search{background:white;border:1px solid #dedede;color:#24364d}
+.overview .adaptive h1{font-size:26px;margin:4px 0}
+.overview .adaptive h3{margin:5px 0 8px;font-size:16px}
+.overview .attention,.sequence,.recent{padding:9px 16px}
+.overview .attention details{padding:6px 0}
+.overview .attention .pill{padding:1px 6px}
+.overview .attention{max-height:322px;overflow:auto}
+.sequence>div:last-child{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sequence>div:last-child div{border-top:2px solid #d2d5d9;display:grid;gap:4px;padding:6px 0}
+.sequence>div:last-child div.here{border-color:#334fbf}
+.sequence small,.sequence span{font-size:12px;color:#47566b}
+.sequence small{letter-spacing:.5px;text-transform:uppercase}
+.past{max-height:162px;overflow:auto}
+.activity{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;border-top:1px solid #e3e5ee;padding:5px 0}
+.activity summary{cursor:pointer;padding:6px 0}
+.activity details>div{margin:6px 14px;font-size:13px}
+.activity>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#455871}
+.activity:has(details[open])>small{display:none}
+.activity>button{font-size:12px}
+.overview .stats,.overview .bars{padding:12px 15px}
+.grid.adaptive .bars button{padding-block:4px}
+
+
+
+.workspace .mapbar button{box-shadow:none;border:1px solid transparent;border-radius:7px}
+.workspace .mapbar button.pinned{background:#202c40;color:#fff;border-color:#202c40}
+.workspace .feed{justify-content:space-between;padding:4px 15px;color:#354456;font-size:12px}
+.workspace .feed button{padding:4px 8px}
+.workspace .reason p,.workspace .reason h3{color:#17253b}
+
+
+
+
+.dependencyTitles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.dependencyTitle{position:absolute;transform:translateY(-100%);display:flex;flex-direction:column;gap:5px;padding:0;text-align:left;overflow:hidden}
+.dependencyHeading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.dependencyTitle strong{min-width:0;max-width:100%;font-family:"Architects Daughter","Segoe Print",cursive;font-size:var(--category-font);font-weight:600;line-height:1.12;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:#1c2d43}
+.plain .dependencyTitle strong{font-family:inherit;font-weight:600}.dependencyTitle small{font-size:12px;color:#5b6574;flex-shrink:0}
+.dependencyRule{height:4px;border-top:1.5px solid #8795a8;border-radius:44% 56% 22% 78%;opacity:.8;flex:none}
