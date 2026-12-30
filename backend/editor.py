@@ -12,6 +12,8 @@ NOTES = {'title':90,'description':2048}
 def save(data):
     if isinstance(data,dict) and "delete" in data:
         return delete_task(data)
+    if isinstance(data,dict) and "release" in data:
+        return owner_release(data)
     if isinstance(data,dict) and ("status" in data or "feedback" in data):
         return owner_edit(data)
     check = store.check
@@ -154,6 +156,27 @@ def owner_edit(data):
         report = f"Owner changed {old['status']} to {status}. " + (reason or new["blocker"][:400])
         return store.append(db, USER, "owner_status", report, old, new)
 
+
+
+def owner_release(data):
+    """Free a task whose agent session is gone. Never exposed to agents."""
+    check = store.check
+    check(set(data) == {"id", "revision", "release", "reason"}, "Supply the task ID, revision and reason")
+    key = store.ident(data["id"])
+    check(data["release"] == key, "Confirm the exact task ID")
+    revision = store.number(data["revision"], 1)
+    reason = store.text(data["reason"], "reason", 300, True)
+    with store.transaction(True) as db:
+        old = store.current(db).get(key)
+        check(old and old["revision"] == revision, "Task changed or was deleted. Review it again.")
+        check(old["status"] not in ("done", *store.RETIRED) and (old["owner"] or not store.released(old)),
+              "This task is not reserved.")
+        new = dict(old, owner="", claim_thread="", revision=revision + 1)
+        if old["status"] in ("active", "open"):
+            new["status"] = "unfinished"
+        new.pop("early_start", None)
+        report = f"Owner released the task from {old['owner'] or 'an unknown agent'}. {reason}"
+        return store.append(db, USER, "owner_release", report, old, new)
 
 
 def delete_task(data):

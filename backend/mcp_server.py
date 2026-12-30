@@ -1,10 +1,9 @@
 """Atlas local MCP stdio server. UTF-8 newline JSON-RPC, no network."""
 import json
-import os
 import sqlite3
 import sys
 from commands import TOOLS, routed as call, definitions
-from store import compact
+from store import compact, inherited_session
 from agent_instructions import INSTRUCTIONS
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
@@ -29,7 +28,7 @@ class Server:
         if not isinstance(args, dict) or "desk" not in args:
             return call(name, args)
         key = (args.get("project"), args.get("desk"),
-               args.get("thread_id") or os.getenv("CODEX_THREAD_ID"))
+               args.get("thread_id") or inherited_session())
         if not all(v is None or isinstance(v, str) for v in key):
             return call(name, args)
         payload = {**self.labels.get(key, {}), **args}

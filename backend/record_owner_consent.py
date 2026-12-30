@@ -1,6 +1,5 @@
 """Run locally only after direct owner consent for the exact out-of-order start."""
 import argparse
-import os
 import projects
 import store
 
@@ -12,5 +11,5 @@ if __name__ == "__main__":
     p.add_argument("decision", help="Dated public reference to explicit owner consent")
     args = p.parse_args()
     projects.select_project()
-    print(store.record_exception(args.task_id,args.revision,args.desk,os.environ["CODEX_THREAD_ID"],args.decision))
+    print(store.record_exception(args.task_id,args.revision,args.desk,store.inherited_session(),args.decision))
 

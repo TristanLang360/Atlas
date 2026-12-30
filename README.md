@@ -30,7 +30,7 @@ Try this first with your agent.
 
 > Use roadmap_projects, then roadmap_start with project demo and limit 1. Read GUIDE-1 with roadmap_query. Explain what GUIDE-2 is waiting for. Leave all records unchanged.
 
-The client should discover 20 tools. Supply project explicitly unless the client's working directory is inside the corresponding registered project. The server uses inherited CODEX_THREAD_ID for attribution. Clients without it can supply a real thread_id for claimed attribution on ordinary writes. Only a distinct reviewer with inherited identity and evidence can close a task. Never manufacture an identity to bypass review.
+The client should discover 20 tools. Supply project explicitly unless the client's working directory is inside the corresponding registered project. The server attributes work to the session ID the client passes to its child processes: CODEX_THREAD_ID from Codex, otherwise CLAUDE_CODE_SESSION_ID from Claude Code. Clients with neither can supply a real thread_id for claimed attribution on ordinary writes. Only a distinct reviewer with inherited identity and evidence can close a task. Never manufacture an identity to bypass review. A resumed Claude Code session may start its MCP servers with a new session ID. Atlas then sees a different session, so do not let a resumed session review work it did earlier.
 
 ## Use your own project
 
@@ -44,11 +44,21 @@ python3 -B backend/cli.py start '{"project":"fieldwork","limit":1}'
 
 Refresh the browser and select the project. Read roadmap_milestones, then write a plan with its current revision, objective and a list of milestones. Each has id, title, question, gate and tasks. New plans can use empty task lists. Add tasks via roadmap_create with a milestone custom field, explicit dependencies, next action, test and pass condition. Inspect roadmap_plan and roadmap_next before claiming. Use roadmap_update for progress and evidence. Submit review and release for another chat. Use roadmap_research for studies and roadmap_history to inspect a conflict. Run `python3 -B backend/cli.py tools` for exact schemas and `python3 -B backend/cli.py start '{"project":"demo","full":true}'` for the workflow.
 
+## Release a stuck task
+
+An agent that crashes or resumes with a new session ID can leave a task reserved. In the board, open the task's status, choose **Release stuck task** and give a reason. A working task becomes Paused, other statuses stay as they are, and any agent can claim it again. History records the previous holder and your reason. Agents have no tool for this. Check that the session has really stopped first, because Atlas cannot tell it to stop.
+
 ## Local data and safety
 
 Data lives in `~/Library/Application Support/Atlas Mac/` by default. The registry is projects.sqlite, task journals are projects/ID/roadmap.sqlite, and Example is the sample evidence root. Other evidence stays under each registered folder. Use the same absolute ATLAS_MAC_HOME in both processes to choose another location. Keep this directory outside the repository. Drawings and UI preferences are browser-local. No automatic sync or migration is included.
 
-Only run on a trusted single-user device. Keep the server on loopback. Never expose it through port forwarding. Local process identities are self-reported provenance. Reviewers must check actual files and results. Keep secrets out of task and history fields. Back up via SQLite's online backup facility or close all writers before copying the whole data directory. Back up referenced evidence separately. After an ambiguous write, read history before retrying.
+Only run on a trusted single-user device. Keep the server on loopback. Never expose it through port forwarding. Local process identities are self-reported provenance. Reviewers must check actual files and results. Keep secrets out of task and history fields. Back up referenced evidence separately. After an ambiguous write, read history before retrying.
+
+## Backups
+
+While the board is running, Atlas saves the registry and every task journal once a day to `backups/` inside the data directory. It uses SQLite's online backup, so agents can keep working, and keeps the newest 14. Save one at any time with `python3 -B atlas.py --backup`. Agents using MCP without the board running do not trigger backups. The copies are on the same disk, so include the data directory in Time Machine or another backup as well.
+
+To restore, stop the board and every agent client. Move the current `projects.sqlite` and `projects/` aside, along with any `-wal` and `-shm` files, then copy both from the chosen backup folder into the data directory.
 
 ## Verify or rebuild
 
@@ -56,6 +66,7 @@ Stop any running copy first. The smoke check starts a temporary loopback server 
 
 ```sh
 python3 -B atlas.py --check
+python3 -B -m unittest discover -s tests
 ```
 
 For an optional frontend rebuild use a recent Node.js with npm in the ui folder, then run `npm ci` and `npm run build`. The supplied ui/dist includes the built React UI, Lucide icons and locally hosted Inter and Architects Daughter fonts. Third-party license notices are in licenses/. The Python backend uses only the standard library.

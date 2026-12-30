@@ -18,7 +18,7 @@ function kind(e){
  if(e.action==='propose'||(e.action==='create'&&e.task_id.startsWith('PROP-')))return 'Suggestion'
  if(e.action==='update'&&e.fields?.includes('dependencies'))return 'Build sequence'
  if(e.action==='update'&&e.fields?.includes('status')&&['review','human_review'].includes(e.status))return 'Review'
- return ({delete:'Deleted',note:'Note',edit:'Edit',contribute:'Contribution',owner_exception:'Permission',claim:'Claim',release:'Handoff',revert:'Revert',create:'Created'})[e.action]||'Update'
+ return ({delete:'Deleted',note:'Note',edit:'Edit',contribute:'Contribution',owner_exception:'Permission',claim:'Claim',release:'Handoff',owner_release:'Owner release',revert:'Revert',create:'Created'})[e.action]||'Update'
 }
 const clock=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'})
 const day=new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric'})

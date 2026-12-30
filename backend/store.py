@@ -139,15 +139,20 @@ def ident(s):
     return s
 
 
+def inherited_session():
+    """The session ID an agent client gives its child processes. Codex, then Claude Code."""
+    return os.getenv("CODEX_THREAD_ID") or os.getenv("CLAUDE_CODE_SESSION_ID") or ""
+
+
 def identity(desk, thread_id="", *, initial=False):
     desk = ident(desk)
-    inherited = os.getenv("CODEX_THREAD_ID", "")
+    inherited = inherited_session()
     if inherited:
-        check(thread_id in ("", inherited), "Thread differs from inherited CODEX_THREAD_ID")
+        check(thread_id in ("", inherited), "Thread differs from the inherited session ID")
         return desk, ident(inherited), "environment"
     if thread_id:
         return desk, ident(thread_id), "claimed"
-    check(initial, "Missing CODEX_THREAD_ID. Supply thread_id for explicit claimed attribution")
+    check(initial, "No inherited session ID. Supply thread_id for explicit claimed attribution")
     return desk, "", "unverified"
 
 
@@ -286,7 +291,7 @@ def append(db, who, action, reason, previous, task):
         check(_owner_field(task) == _owner_field(previous or {}),
               "Preserve the owner's feedback. Only the local feedback editor can change it.")
     # Claims during review do not change the decision. Any edited brief needs a fresh decision.
-    if action not in ("owner_approval", "claim", "release"):
+    if action not in ("owner_approval", "claim", "release", "owner_release"):
         task.pop("owner_approval", None)
     at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     seq = db.execute(
@@ -722,7 +727,7 @@ def change(action, task_id, expected_revision, desk, reason, thread_id="", **opt
             check(all(old.get(k) == new.get(k) for k in FIELDS if k != "status"),
                   "Content changed. Review the updated task before completing")
             proof = completion_proof(options.pop("proof", None), old, db)
-            check(who[2] == "environment", "Reviewer must inherit CODEX_THREAD_ID")
+            check(who[2] == "environment", "Reviewer must inherit a session ID from Codex or Claude Code")
             check(authors, "An identified implementer must submit the task for review first")
             check(who[1].casefold() not in {t.casefold() for t in authors},
                   "Independent reviewer required. A separate chat must check the reviewed revision")

@@ -10,6 +10,8 @@ def check():
         raise RuntimeError("Run the test without Python -O")
     with tempfile.TemporaryDirectory(prefix="atlas check ") as tmp:
         env = dict(os.environ, ATLAS_MAC_HOME=str(Path(tmp).resolve()/"test data"))
+        for name in ("CODEX_THREAD_ID","CLAUDE_CODE_SESSION_ID"):
+            env.pop(name,None)
         http = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         def request(path, data=None, trusted=True):
             headers={"X-Atlas-Edit":"1","Content-Type":"application/json","Origin":URL if trusted else "https://example.invalid"}
@@ -57,8 +59,7 @@ def check():
                 assert call("query")["project"]=="extra"
                 assert call("start",project="demo")["next"][0]["id"]=="GUIDE-1"
                 actor=dict(project="demo",desk="smoke",task_id="GUIDE-1")
-                if not env.get("CODEX_THREAD_ID"):
-                    actor.update(thread_id="isolated-local-test")
+                actor.update(thread_id="isolated-local-test")
                 assert call("claim",**actor,expected_revision=1,reason="Test claim")["status"]=="active"
                 call("focus",**actor,step="Test focus")
                 pointer="/pointer-demo-"+b"GUIDE-1".hex()+".txt"
